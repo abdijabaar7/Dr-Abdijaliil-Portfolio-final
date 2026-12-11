@@ -1,0 +1,175 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Appointment — Mobile</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-teal': '#0A8281',
+        'secondary-teal': '#1EA1A0',
+        'soft-mint': '#EAF7F7',
+        'light-aqua': '#C2EAED',
+        'aqua-teal': '#9CD8D9',
+        'muted-teal': '#6BADB2',
+        'deep-teal': '#061A1B',
+        'success': '#0F766E',
+        'on-success': '#FFFFFF',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#0A8281',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#0A8281',
+        'light-on-secondary': '#FFFFFF',
+        'light-tertiary': '#EAF7F7',
+        'light-on-tertiary': '#0E2425',
+        'light-surface': '#F4FAFA',
+        'light-on-surface': '#0E2425',
+        'light-surface-container': '#FFFFFF',
+        'light-surface-container-low': '#EAF7F7',
+        'light-on-surface-variant': '#3D5A5C',
+        'light-outline': '#6BADB2',
+        'light-outline-variant': '#C2EAED',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'dark-primary': '#9CD8D9',
+        'dark-on-primary': '#061A1B',
+        'dark-secondary': '#1EA1A0',
+        'dark-on-secondary': '#061A1B',
+        'dark-tertiary': '#0E3334',
+        'dark-on-tertiary': '#EAF7F7',
+        'dark-surface': '#061A1B',
+        'dark-on-surface': '#EAF7F7',
+        'dark-surface-container': '#0B292A',
+        'dark-surface-container-low': '#082021',
+        'dark-on-surface-variant': '#9CD8D9',
+        'dark-outline': '#3B6E72',
+        'dark-outline-variant': '#144244',
+        'dark-error': '#FCA5A5',
+        'dark-on-error': '#450A0A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['72px', { lineHeight: '76px', letterSpacing: '-2.0px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['44px', { lineHeight: '52px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface dark:bg-dark-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <header class="px-gutter-md h-16 bg-deep-teal text-soft-mint border-b border-dark-outline flex items-center justify-between gap-2">
+      <a href="../homepage-mobile/HomepageMobile.html" class="flex items-center gap-1.5 text-aqua-teal text-label-lg font-label"><span class="material-symbols-outlined">arrow_back</span> <span data-i18n="back">Back</span></a>
+      <span data-i18n="title" class="font-headline text-title-md">Book Appointment</span>
+      <div class="flex items-center gap-1.5">
+        <div class="inline-flex p-0.5 rounded-full bg-dark-surface-container border border-dark-outline">
+          <button type="button" id="mb-en" onclick="setLang(&#39;en&#39;)" class="px-2 py-0.5 rounded-full text-label-sm bg-primary-teal text-light-on-primary">EN</button>
+          <button type="button" id="mb-so" onclick="setLang(&#39;so&#39;)" class="px-2 py-0.5 rounded-full text-label-sm text-light-aqua">SO</button>
+        </div>
+        <button type="button" onclick="toggleTheme()" aria-label="Toggle theme" class="w-8 h-8 rounded-full border border-dark-outline bg-dark-surface-container flex items-center justify-center"><span id="mb-theme" class="material-symbols-outlined text-title-md">dark_mode</span></button>
+      </div>
+    </header>
+
+    <main class="flex-1 px-gutter-md py-6 flex flex-col gap-5">
+      <div class="flex items-center justify-between">
+        <span data-i18n="status_lbl" class="text-label-md font-label text-light-on-surface-variant dark:text-dark-on-surface-variant">Initial Booking Status</span>
+        <span data-i18n="pending" class="px-2.5 py-0.5 rounded-full bg-warning text-on-warning text-label-sm font-label">Pending</span>
+      </div>
+
+      <div class="grid grid-cols-2 p-1 rounded-md bg-soft-mint dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant gap-1">
+        <button type="button" id="mt-in" onclick="setType(&#39;in&#39;)" data-i18n="inperson" class="py-2.5 rounded bg-primary-teal text-light-on-primary text-label-md font-label">In-person</button>
+        <button type="button" id="mt-on" onclick="setType(&#39;on&#39;)" data-i18n="online" class="py-2.5 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant text-label-md font-label">Online</button>
+      </div>
+
+      <form onsubmit="submitM(event)" class="flex flex-col gap-4">
+        <label class="flex flex-col gap-1"><span data-i18n="lbl_name" class="text-label-md font-label">Patient Full Name *</span><input type="text" required placeholder="Full name" class="px-3.5 py-2.5 rounded border border-light-outline dark:border-dark-outline bg-light-surface-container dark:bg-dark-surface-container"></label>
+        <label class="flex flex-col gap-1"><span data-i18n="lbl_phone" class="text-label-md font-label">Phone / WhatsApp *</span><input type="tel" required placeholder="+252 61 XXX XXXX" class="px-3.5 py-2.5 rounded border border-light-outline dark:border-dark-outline bg-light-surface-container dark:bg-dark-surface-container"></label>
+        <label class="flex flex-col gap-1"><span data-i18n="lbl_service" class="text-label-md font-label">Medical Service</span><select class="px-3.5 py-2.5 rounded border border-light-outline dark:border-dark-outline bg-light-surface-container dark:bg-dark-surface-container"><option>Orthopaedic Evaluation</option><option>Trauma &amp; Fracture Care</option><option>Knee &amp; Joint Care</option></select></label>
+        <label class="flex flex-col gap-1"><span data-i18n="lbl_date" class="text-label-md font-label">Preferred Date</span><input type="date" value="2026-12-14" class="px-3.5 py-2.5 rounded border border-light-outline dark:border-dark-outline bg-light-surface-container dark:bg-dark-surface-container tabular-nums"></label>
+        <div class="grid grid-cols-3 gap-2">
+          <button type="button" onclick="setSlot(this)" class="m-slot py-2.5 rounded border border-primary-teal bg-soft-mint text-deep-teal text-label-md font-label tabular-nums">09:00</button>
+          <button type="button" onclick="setSlot(this)" class="m-slot py-2.5 rounded border border-light-outline dark:border-dark-outline text-label-md font-label tabular-nums">11:30</button>
+          <button type="button" onclick="setSlot(this)" class="m-slot py-2.5 rounded border border-light-outline dark:border-dark-outline text-label-md font-label tabular-nums">15:00</button>
+        </div>
+        <button type="submit" data-i18n="submit" class="w-full py-3.5 rounded bg-primary-teal text-light-on-primary text-label-lg font-label">Request Appointment</button>
+        <div id="m-ok" data-i18n="confirm" class="hidden p-3.5 rounded bg-soft-mint dark:bg-dark-tertiary text-deep-teal dark:text-soft-mint text-body-sm">Appointment request submitted with Pending status.</div>
+      </form>
+    </main>
+  </div>
+  <script>
+    const tr={en:{back:"Back",title:"Book Appointment",status_lbl:"Initial Booking Status",pending:"Pending",inperson:"In-person",online:"Online",lbl_name:"Patient Full Name *",lbl_phone:"Phone / WhatsApp *",lbl_service:"Medical Service",lbl_date:"Preferred Date",submit:"Request Appointment",confirm:"Appointment request submitted with Pending status."},so:{back:"Dib",title:"Ballan Qabso",status_lbl:"Xaaladda Ballanta",pending:"Sugaya",inperson:"Imaansho",online:"Online",lbl_name:"Magaca Bukaanka *",lbl_phone:"Telefoon / WhatsApp *",lbl_service:"Adeegga Caafimaad",lbl_date:"Taariikhda La Doonayo",submit:"Codso Ballanta",confirm:"Codsiga ballanta waa la diray iyadoo leh xaaladda Sugaya."}};
+    function setType(t){document.getElementById('mt-in').className=t==='in'?"py-2.5 rounded bg-primary-teal text-light-on-primary text-label-md font-label":"py-2.5 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant text-label-md font-label";document.getElementById('mt-on').className=t==='on'?"py-2.5 rounded bg-primary-teal text-light-on-primary text-label-md font-label":"py-2.5 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant text-label-md font-label";}
+    function setSlot(b){document.querySelectorAll('.m-slot').forEach(x=>x.className="m-slot py-2.5 rounded border border-light-outline dark:border-dark-outline text-label-md font-label tabular-nums");b.className="m-slot py-2.5 rounded border border-primary-teal bg-soft-mint text-deep-teal text-label-md font-label tabular-nums";}
+    function submitM(e){e.preventDefault();document.getElementById('m-ok').classList.remove('hidden');}
+    function setLang(l){document.documentElement.lang=l;document.getElementById('mb-en').className=l==='en'?"px-2 py-0.5 rounded-full text-label-sm bg-primary-teal text-light-on-primary":"px-2 py-0.5 rounded-full text-label-sm text-light-aqua";document.getElementById('mb-so').className=l==='so'?"px-2 py-0.5 rounded-full text-label-sm bg-primary-teal text-light-on-primary":"px-2 py-0.5 rounded-full text-label-sm text-light-aqua";document.querySelectorAll('[data-i18n]').forEach(e=>{const k=e.getAttribute('data-i18n');if(tr[l][k])e.textContent=tr[l][k];});}
+    function toggleTheme(){const dk=document.documentElement.classList.toggle('dark');document.getElementById('mb-theme').textContent=dk?'light_mode':'dark_mode';}
+  </script>
+
+
+</body></html>

@@ -1,0 +1,38 @@
+﻿import test from "node:test";
+import assert from "node:assert/strict";
+import { existsSync, readFileSync } from "node:fs";
+
+const routeNames = ["", "about", "expertise", "treatments", "anatomy", "testimonials", "booking", "contact", "admin", "admin/login"];
+for (const locale of ["en", "so"]) {
+  test(`${locale} has every required route`, () => {
+    for (const route of routeNames) {
+      const path = `src/app/${locale}${route ? `/${route}` : ""}/page.jsx`;
+      assert.ok(existsSync(path), `Missing ${path}`);
+    }
+  });
+}
+
+test("English and Somali resources include required public and operational copy", () => {
+  const source = readFileSync("src/app/messages-utf8.ts", "utf8");
+  for (const key of ["en:", "so:", "nav:", "bookingTitle:", "contactTitle:", "anatomyBlocked:", "privacyNotice:", "administration:"]) {
+    assert.ok(source.includes(key), `Missing translation resource ${key}`);
+  }
+  assert.doesNotMatch(source, /\uFFFD|â€™|â€”/);
+});
+
+test("booking and contact forms stay disabled until secure storage is configured", () => {
+  const source = readFileSync("src/app/site-utf8.tsx", "utf8");
+  assert.match(source, /<form className="form-card" action="#">/);
+  assert.match(source, /<input required disabled/);
+  assert.match(source, /<textarea disabled/);
+  assert.match(source, /<button className="button" disabled/);
+});
+
+test("anatomy image is a labeled reference and motion respects reduced preference", () => {
+  const source = readFileSync("src/app/site-utf8.tsx", "utf8");
+  assert.match(source, /anatomy-stitch-reference\.png/);
+  assert.match(source, /anatomyBlocked/);
+  assert.match(source, /prefers-reduced-motion: reduce/);
+  assert.match(source, /ScrollTrigger/);
+  assert.ok(existsSync("public/anatomy-stitch-reference.png"));
+});

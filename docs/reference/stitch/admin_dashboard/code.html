@@ -1,0 +1,218 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — Dr. Abdijalil Clinical Portal</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-teal': '#0A8281',
+        'secondary-teal': '#1EA1A0',
+        'soft-mint': '#EAF7F7',
+        'light-aqua': '#C2EAED',
+        'aqua-teal': '#9CD8D9',
+        'muted-teal': '#6BADB2',
+        'deep-teal': '#061A1B',
+        'success': '#0F766E',
+        'on-success': '#FFFFFF',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#0A8281',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#0A8281',
+        'light-on-secondary': '#FFFFFF',
+        'light-tertiary': '#EAF7F7',
+        'light-on-tertiary': '#0E2425',
+        'light-surface': '#F4FAFA',
+        'light-on-surface': '#0E2425',
+        'light-surface-container': '#FFFFFF',
+        'light-surface-container-low': '#EAF7F7',
+        'light-on-surface-variant': '#3D5A5C',
+        'light-outline': '#6BADB2',
+        'light-outline-variant': '#C2EAED',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'dark-primary': '#9CD8D9',
+        'dark-on-primary': '#061A1B',
+        'dark-secondary': '#1EA1A0',
+        'dark-on-secondary': '#061A1B',
+        'dark-tertiary': '#0E3334',
+        'dark-on-tertiary': '#EAF7F7',
+        'dark-surface': '#061A1B',
+        'dark-on-surface': '#EAF7F7',
+        'dark-surface-container': '#0B292A',
+        'dark-surface-container-low': '#082021',
+        'dark-on-surface-variant': '#9CD8D9',
+        'dark-outline': '#3B6E72',
+        'dark-outline-variant': '#144244',
+        'dark-error': '#FCA5A5',
+        'dark-on-error': '#450A0A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['72px', { lineHeight: '76px', letterSpacing: '-2.0px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['44px', { lineHeight: '52px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; vertical-align: middle; }
+    .btn-premium { transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease; }
+    .btn-premium:active { transform: scale(0.97); }
+    @media (prefers-reduced-motion: reduce) { .btn-premium { transition: none !important; } }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface dark:bg-dark-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <aside class="hidden lg:flex w-64 shrink-0 bg-deep-teal text-soft-mint flex-col justify-between p-5 border-r border-dark-outline-variant">
+      <div class="flex flex-col gap-6">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-md bg-primary-teal text-light-on-primary flex items-center justify-center font-headline text-title-md">AA</div>
+          <div><p class="font-headline text-title-md leading-tight">Dr. Abdijalil</p><p data-i18n="portal" class="text-label-sm text-aqua-teal">Admin Portal</p></div>
+        </div>
+        <nav aria-label="Admin navigation" class="flex flex-col gap-1 text-body-sm">
+          <button type="button" onclick="setTab(&#39;Overview&#39;)" class="flex items-center gap-2.5 px-3 py-2 rounded bg-primary-teal text-light-on-primary font-medium text-left btn-premium"><span class="material-symbols-outlined text-title-md">dashboard</span> <span data-i18n="nav_overview">Overview</span></button>
+          <button type="button" onclick="setTab(&#39;Appointments&#39;)" class="flex items-center gap-2.5 px-3 py-2 rounded text-light-aqua hover:bg-dark-surface-container text-left btn-premium"><span class="material-symbols-outlined text-title-md">calendar_month</span> <span data-i18n="nav_apts">Appointments</span></button>
+          <button type="button" onclick="setTab(&#39;Patients&#39;)" class="flex items-center gap-2.5 px-3 py-2 rounded text-light-aqua hover:bg-dark-surface-container text-left btn-premium"><span class="material-symbols-outlined text-title-md">groups</span> <span data-i18n="nav_patients">Patients</span></button>
+          <button type="button" onclick="setTab(&#39;Schedule&#39;)" class="flex items-center gap-2.5 px-3 py-2 rounded text-light-aqua hover:bg-dark-surface-container text-left btn-premium"><span class="material-symbols-outlined text-title-md">schedule</span> <span data-i18n="nav_schedule">Doctor Schedule</span></button>
+          <button type="button" onclick="setTab(&#39;Services&#39;)" class="flex items-center gap-2.5 px-3 py-2 rounded text-light-aqua hover:bg-dark-surface-container text-left btn-premium"><span class="material-symbols-outlined text-title-md">medical_services</span> <span data-i18n="nav_services">Medical Services</span></button>
+          <button type="button" onclick="setTab(&#39;Testimonials&#39;)" class="flex items-center gap-2.5 px-3 py-2 rounded text-light-aqua hover:bg-dark-surface-container text-left btn-premium"><span class="material-symbols-outlined text-title-md">reviews</span> <span data-i18n="nav_reviews">Testimonials</span></button>
+          <button type="button" onclick="setTab(&#39;Gallery&#39;)" class="flex items-center gap-2.5 px-3 py-2 rounded text-light-aqua hover:bg-dark-surface-container text-left btn-premium"><span class="material-symbols-outlined text-title-md">photo_library</span> <span data-i18n="nav_gallery">Gallery</span></button>
+          <button type="button" onclick="setTab(&#39;Messages&#39;)" class="flex items-center gap-2.5 px-3 py-2 rounded text-light-aqua hover:bg-dark-surface-container text-left btn-premium"><span class="material-symbols-outlined text-title-md">mail</span> <span data-i18n="nav_messages">Contact Messages</span></button>
+          <button type="button" onclick="setTab(&#39;Profile&#39;)" class="flex items-center gap-2.5 px-3 py-2 rounded text-light-aqua hover:bg-dark-surface-container text-left btn-premium"><span class="material-symbols-outlined text-title-md">person</span> <span data-i18n="nav_profile">Doctor Profile</span></button>
+          <button type="button" onclick="setTab(&#39;Settings&#39;)" class="flex items-center gap-2.5 px-3 py-2 rounded text-light-aqua hover:bg-dark-surface-container text-left btn-premium"><span class="material-symbols-outlined text-title-md">settings</span> <span data-i18n="nav_settings">Website Settings</span></button>
+        </nav>
+      </div>
+      <a href="../homepage-desktop/HomepageDesktop.html" class="flex items-center gap-2 text-label-md text-aqua-teal hover:underline"><span class="material-symbols-outlined text-body-md">arrow_back</span> <span data-i18n="public_site">Public Website</span></a>
+    </aside>
+
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="h-16 px-gutter-md lg:px-gutter-lg bg-light-surface-container dark:bg-dark-surface-container border-b border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="lg:hidden w-8 h-8 rounded bg-primary-teal text-light-on-primary flex items-center justify-center font-headline text-label-lg shrink-0">AA</div>
+          <h1 id="admin-title" data-i18n="dash_title" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface truncate">Dashboard Overview</h1>
+        </div>
+        <div class="flex items-center gap-2.5 shrink-0">
+          <div class="inline-flex p-0.5 rounded-full bg-soft-mint dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline">
+            <button type="button" id="a-en" onclick="setLang(&#39;en&#39;)" class="px-2.5 py-1 rounded-full text-label-sm font-label bg-primary-teal text-light-on-primary">EN</button>
+            <button type="button" id="a-so" onclick="setLang(&#39;so&#39;)" class="px-2.5 py-1 rounded-full text-label-sm font-label text-light-on-surface-variant dark:text-light-aqua">SO</button>
+          </div>
+          <button type="button" onclick="toggleTheme()" aria-label="Toggle theme" class="w-9 h-9 rounded-full border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-center btn-premium"><span id="theme-icon" class="material-symbols-outlined text-title-md">dark_mode</span></button>
+        </div>
+      </header>
+
+      <!-- Tablet / Mobile Quick Section Bar -->
+      <div class="lg:hidden px-gutter-md py-2.5 bg-deep-teal text-soft-mint flex items-center gap-2 overflow-x-auto">
+        <button type="button" onclick="setTab(&#39;Overview&#39;)" data-i18n="nav_overview" class="px-3 py-1.5 rounded bg-primary-teal text-light-on-primary text-label-sm font-label shrink-0">Overview</button>
+        <button type="button" onclick="setTab(&#39;Appointments&#39;)" data-i18n="nav_apts" class="px-3 py-1.5 rounded bg-dark-surface-container text-light-aqua text-label-sm font-label shrink-0">Appointments</button>
+        <button type="button" onclick="setTab(&#39;Patients&#39;)" data-i18n="nav_patients" class="px-3 py-1.5 rounded bg-dark-surface-container text-light-aqua text-label-sm font-label shrink-0">Patients</button>
+        <button type="button" onclick="setTab(&#39;Schedule&#39;)" data-i18n="nav_schedule" class="px-3 py-1.5 rounded bg-dark-surface-container text-light-aqua text-label-sm font-label shrink-0">Schedule</button>
+        <button type="button" onclick="setTab(&#39;Settings&#39;)" data-i18n="nav_settings" class="px-3 py-1.5 rounded bg-dark-surface-container text-light-aqua text-label-sm font-label shrink-0">Settings</button>
+      </div>
+
+      <main class="p-gutter-md lg:p-gutter-lg flex flex-col gap-6">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="p-5 rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant"><p data-i18n="k1" class="text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Patients Assisted</p><p class="font-headline text-headline-md text-light-primary dark:text-dark-primary tabular-nums mt-1">1,000+</p></div>
+          <div class="p-5 rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant"><p data-i18n="k2" class="text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Pending Requests</p><p class="font-headline text-headline-md text-warning tabular-nums mt-1">4</p></div>
+          <div class="p-5 rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant"><p data-i18n="k3" class="text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Patient Rating</p><p class="font-headline text-headline-md text-light-primary dark:text-dark-primary tabular-nums mt-1">4.5/5</p></div>
+          <div class="p-5 rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant"><p data-i18n="k4" class="text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Active Specialties</p><p class="font-headline text-headline-md text-light-primary dark:text-dark-primary tabular-nums mt-1">8</p></div>
+        </div>
+
+        <section class="rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant overflow-hidden">
+          <div class="p-4 border-b border-light-outline-variant dark:border-dark-outline-variant flex flex-wrap items-center justify-between gap-3">
+            <h2 data-i18n="tbl_title" class="font-headline text-title-md">Recent Appointment Requests</h2>
+            <div class="flex items-center gap-2">
+              <input type="search" placeholder="Search patient..." class="px-3 py-1.5 rounded border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface text-body-sm">
+              <select class="px-3 py-1.5 rounded border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface text-body-sm"><option>All Statuses</option><option>Pending</option><option>Confirmed</option></select>
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-soft-mint dark:bg-dark-surface-container-low border-b border-light-outline-variant dark:border-dark-outline-variant text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                <tr><th class="px-4 py-3">ID</th><th data-i18n="th_patient" class="px-4 py-3">Patient</th><th data-i18n="th_service" class="px-4 py-3">Service</th><th data-i18n="th_type" class="px-4 py-3">Type</th><th data-i18n="th_date" class="px-4 py-3">Date &amp; Time</th><th data-i18n="th_status" class="px-4 py-3">Status</th></tr>
+              </thead>
+              <tbody class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant text-body-sm">
+                <tr><td class="px-4 py-3 font-mono text-mono-sm tabular-nums">APT-1042</td><td class="px-4 py-3 font-medium">Sample Patient A</td><td class="px-4 py-3">Knee Assessment</td><td class="px-4 py-3">In-person</td><td class="px-4 py-3 tabular-nums">Dec 14, 2026 · 09:00</td><td class="px-4 py-3"><span class="px-2.5 py-1 rounded-full bg-warning text-on-warning text-label-sm font-label">Pending</span></td></tr>
+                <tr><td class="px-4 py-3 font-mono text-mono-sm tabular-nums">APT-1041</td><td class="px-4 py-3 font-medium">Sample Patient B</td><td class="px-4 py-3">Fracture Follow-up</td><td class="px-4 py-3">Online</td><td class="px-4 py-3 tabular-nums">Dec 14, 2026 · 11:30</td><td class="px-4 py-3"><span class="px-2.5 py-1 rounded-full bg-success text-on-success text-label-sm font-label">Confirmed</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script>
+    const tr={en:{portal:"Admin Portal",nav_overview:"Overview",nav_apts:"Appointments",nav_patients:"Patients",nav_schedule:"Doctor Schedule",nav_services:"Medical Services",nav_reviews:"Testimonials",nav_gallery:"Gallery",nav_messages:"Contact Messages",nav_profile:"Doctor Profile",nav_settings:"Website Settings",public_site:"Public Website",dash_title:"Dashboard Overview",k1:"Patients Assisted",k2:"Pending Requests",k3:"Patient Rating",k4:"Active Specialties",tbl_title:"Recent Appointment Requests",th_patient:"Patient",th_service:"Service",th_type:"Type",th_date:"Date & Time",th_status:"Status"},so:{portal:"Xafiiska Maamulka",nav_overview:"Guudmar",nav_apts:"Ballamaha",nav_patients:"Bukaannada",nav_schedule:"Jadwalka Dhakhtarka",nav_services:"Adeegyada Caafimaad",nav_reviews:"Faallooyinka",nav_gallery:"Sawirrada",nav_messages:"Fariimaha Xiriirka",nav_profile:"Taariikhda Dhakhtarka",nav_settings:"Dejinta Bogga",public_site:"Bogga Dadweynaha",dash_title:"Guudmarka Maamulka",k1:"Bukaannada La Caawiyay",k2:"Codsiyada Sugaya",k3:"Qiimeynta Bukaanka",k4:"Takhasusyada Firfircoon",tbl_title:"Codsiyada Ballamaha Ugu Dambeeyay",th_patient:"Bukaanka",th_service:"Adeegga",th_type:"Nooca",th_date:"Taariikhda & Waqtiga",th_status:"Xaaladda"}};
+    function setTab(n){document.getElementById('admin-title').textContent=n==='Overview'?tr[document.documentElement.lang||'en'].dash_title:n+' Management';}
+    function setLang(l){document.documentElement.lang=l;document.getElementById('a-en').className=l==='en'?"px-2.5 py-1 rounded-full text-label-sm font-label bg-primary-teal text-light-on-primary":"px-2.5 py-1 rounded-full text-label-sm font-label text-light-on-surface-variant dark:text-light-aqua";document.getElementById('a-so').className=l==='so'?"px-2.5 py-1 rounded-full text-label-sm font-label bg-primary-teal text-light-on-primary":"px-2.5 py-1 rounded-full text-label-sm font-label text-light-on-surface-variant dark:text-light-aqua";document.querySelectorAll('[data-i18n]').forEach(e=>{const k=e.getAttribute('data-i18n');if(tr[l][k])e.textContent=tr[l][k];});}
+    function toggleTheme(){const d=document.documentElement.classList.toggle('dark');document.getElementById('theme-icon').textContent=d?'light_mode':'dark_mode';}
+  </script>
+
+
+</body></html>

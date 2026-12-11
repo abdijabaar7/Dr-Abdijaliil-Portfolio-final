@@ -1,0 +1,29 @@
+# Current Project Status
+
+## 2026-12-11
+
+- Read the complete development specification and inspected the design-system Markdown and all 11 supplied Stitch HTML screens.
+- Created the Next.js App Router project with TypeScript, Tailwind, ESLint, strict type checking, npm, and the `@/*` alias.
+- Preserved the complete Stitch export under `docs/reference/stitch`; extracted the embedded skeleton artwork into `public/anatomy-stitch-reference.png` and use it only as a labeled static reference.
+- Implemented responsive English and Somali route pairs for home, about, expertise, treatments, anatomy, testimonials, booking, contact, admin, and admin login.
+- Added design tokens, theme persistence with system preference fallback, a medical disclaimer, explicit placeholders, and reduced-motion styles.
+- Added GSAP 3.15.1 and `@gsap/react` 2.1.2 for reduced-motion-aware hero/section reveals with context cleanup and dynamic ScrollTrigger loading.
+- Booking, contact, and admin forms remain disabled pending secure backend/auth, database/RLS, server validation, and owner-confirmed clinic operations.
+
+## Verification evidence
+
+- `npm test`: 5 passed, 0 failed.
+- `npm run lint`: passed.
+- `npx tsc --noEmit`: passed.
+- `npm run build`: passed; 20 locale routes statically generated.
+- Production smoke check: `/` and all 20 locale routes returned HTTP 200; the static anatomy image returned HTTP 200.
+
+## Remaining work and owner input
+
+- Confirm biography, education, credentials, affiliations, and owner-provided metrics; supply approved portrait/clinic images and consented testimonials.
+- Confirm clinic address, phone/email, time zone, schedule, appointment type/duration, fees, and booking/cancellation policy.
+- Supply the latest approved database design. It was not in the workspace, so no migrations or remote schema changes were made.
+- Configure Supabase credentials through a secret manager before enabling auth, booking persistence, RLS, or admin writes.
+- Provide an owner-approved licensed GLB/GLTF for genuine interactive 3D anatomy.
+- Complete matched-viewport visual sign-off for all 11 screens. The current UI is a responsive adaptation, not a verified pixel-perfect match.
+- Admin CMS, notification providers, image parallax, metric count-up, sitemap/robots/canonical domain, browser E2E, production deployment, monitoring, and backup/restore remain incomplete.

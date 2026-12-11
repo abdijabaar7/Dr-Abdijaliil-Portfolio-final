@@ -1,0 +1,219 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Appointment — Dr. Abdijalil Abdiwahab Adan</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-teal': '#0A8281',
+        'secondary-teal': '#1EA1A0',
+        'soft-mint': '#EAF7F7',
+        'light-aqua': '#C2EAED',
+        'aqua-teal': '#9CD8D9',
+        'muted-teal': '#6BADB2',
+        'deep-teal': '#061A1B',
+        'success': '#0F766E',
+        'on-success': '#FFFFFF',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#0A8281',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#0A8281',
+        'light-on-secondary': '#FFFFFF',
+        'light-tertiary': '#EAF7F7',
+        'light-on-tertiary': '#0E2425',
+        'light-surface': '#F4FAFA',
+        'light-on-surface': '#0E2425',
+        'light-surface-container': '#FFFFFF',
+        'light-surface-container-low': '#EAF7F7',
+        'light-on-surface-variant': '#3D5A5C',
+        'light-outline': '#6BADB2',
+        'light-outline-variant': '#C2EAED',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'dark-primary': '#9CD8D9',
+        'dark-on-primary': '#061A1B',
+        'dark-secondary': '#1EA1A0',
+        'dark-on-secondary': '#061A1B',
+        'dark-tertiary': '#0E3334',
+        'dark-on-tertiary': '#EAF7F7',
+        'dark-surface': '#061A1B',
+        'dark-on-surface': '#EAF7F7',
+        'dark-surface-container': '#0B292A',
+        'dark-surface-container-low': '#082021',
+        'dark-on-surface-variant': '#9CD8D9',
+        'dark-outline': '#3B6E72',
+        'dark-outline-variant': '#144244',
+        'dark-error': '#FCA5A5',
+        'dark-on-error': '#450A0A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['72px', { lineHeight: '76px', letterSpacing: '-2.0px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['44px', { lineHeight: '52px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface dark:bg-dark-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <header class="sticky top-0 z-40 bg-deep-teal text-soft-mint border-b border-dark-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-lg h-20 flex items-center justify-between gap-4">
+        <a href="../homepage-desktop/HomepageDesktop.html" class="flex items-center gap-3 shrink-0">
+          <div class="w-10 h-10 rounded-md bg-primary-teal text-light-on-primary flex items-center justify-center font-headline text-title-md">AA</div>
+          <span class="font-headline text-title-md text-soft-mint">Dr. Abdijalil</span>
+        </a>
+        <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-6">
+          <a href="../homepage-desktop/HomepageDesktop.html" data-i18n="nav_home" class="text-label-lg font-label text-light-aqua">Home</a>
+          <a href="../about-doctor/AboutDoctor.html" data-i18n="nav_about" class="text-label-lg font-label text-light-aqua">About</a>
+          <a href="../medical-expertise/MedicalExpertise.html" data-i18n="nav_expertise" class="text-label-lg font-label text-light-aqua">Expertise</a>
+          <a href="../orthopaedic-treatments/OrthopaedicTreatments.html" data-i18n="nav_treatments" class="text-label-lg font-label text-light-aqua">3D Anatomy</a>
+          <a href="../contact/Contact.html" data-i18n="nav_contact" class="text-label-lg font-label text-light-aqua">Contact</a>
+        </nav>
+        <div class="flex items-center gap-2.5">
+          <div class="inline-flex p-0.5 rounded-full bg-dark-surface-container border border-dark-outline">
+            <button type="button" id="ab-en" onclick="setLang(&#39;en&#39;)" class="px-3 py-1 rounded-full text-label-md font-label bg-primary-teal text-light-on-primary">EN</button>
+            <button type="button" id="ab-so" onclick="setLang(&#39;so&#39;)" class="px-3 py-1 rounded-full text-label-md font-label text-light-aqua">SO</button>
+          </div>
+          <button type="button" onclick="toggleTheme()" aria-label="Toggle theme" class="w-10 h-10 rounded-full border border-dark-outline bg-dark-surface-container flex items-center justify-center">
+            <span id="theme-icon" class="material-symbols-outlined text-title-lg">dark_mode</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 py-12">
+      <div class="max-w-7xl mx-auto px-gutter-lg flex flex-col gap-8">
+        <div class="max-w-2xl">
+          <p data-i18n="eyebrow" class="text-label-md font-label uppercase text-light-on-surface-variant dark:text-dark-primary">Clinical Scheduling</p>
+          <h1 data-design-text-token="display-md" data-i18n="title" class="font-display text-display-md text-light-on-surface dark:text-dark-on-surface mt-1">Book an Appointment</h1>
+          <p data-i18n="subtitle" class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mt-2">Select consultation type, date, and available slot. Requests enter with a Pending status.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <form onsubmit="submitBooking(event)" class="lg:col-span-8 p-6 sm:p-8 rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-6">
+            <div class="flex flex-col gap-2">
+              <span data-i18n="lbl_type" class="text-label-md font-label">Consultation Type</span>
+              <div role="tablist" class="inline-flex p-1 rounded-md bg-soft-mint dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant gap-1 self-start">
+                <button type="button" id="type-inperson" onclick="setConsultType(&#39;In-person Consultation&#39;)" data-i18n="btn_inperson" class="inline-flex items-center gap-2 px-4 py-2 rounded bg-primary-teal text-light-on-primary text-label-lg font-label">In-person Consultation</button>
+                <button type="button" id="type-online" onclick="setConsultType(&#39;Online Consultation&#39;)" data-i18n="btn_online" class="inline-flex items-center gap-2 px-4 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant text-label-lg font-label">Online Consultation</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <label class="flex flex-col gap-1"><span data-i18n="lbl_name" class="text-label-md font-label">Patient Full Name *</span><input id="f-name" type="text" required placeholder="Full name" class="px-3.5 py-2.5 rounded border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface"></label>
+              <label class="flex flex-col gap-1"><span data-i18n="lbl_phone" class="text-label-md font-label">Phone / WhatsApp *</span><input id="f-phone" type="tel" required placeholder="+252 61 XXX XXXX" class="px-3.5 py-2.5 rounded border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface"></label>
+              <label class="flex flex-col gap-1"><span data-i18n="lbl_service" class="text-label-md font-label">Medical Service</span><select id="f-service" onchange="updateSummary()" class="px-3.5 py-2.5 rounded border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface"><option>Orthopaedic Evaluation</option><option>Trauma &amp; Fracture Care</option><option>Knee &amp; Joint Care</option><option>Shoulder &amp; Hip Care</option></select></label>
+              <label class="flex flex-col gap-1"><span data-i18n="lbl_date" class="text-label-md font-label">Preferred Date</span><input id="f-date" type="date" value="2026-12-14" onchange="updateSummary()" class="px-3.5 py-2.5 rounded border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface tabular-nums"></label>
+            </div>
+
+            <div class="flex flex-col gap-2">
+              <span data-i18n="lbl_slots" class="text-label-md font-label">Available Time Slots</span>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="setSlot(&#39;09:00 AM&#39;)" class="px-4 py-2 rounded border border-primary-teal bg-soft-mint text-deep-teal text-label-md font-label tabular-nums">09:00 AM</button>
+                <button type="button" onclick="setSlot(&#39;11:30 AM&#39;)" class="px-4 py-2 rounded border border-light-outline dark:border-dark-outline text-label-md font-label tabular-nums">11:30 AM</button>
+                <button type="button" onclick="setSlot(&#39;03:00 PM&#39;)" class="px-4 py-2 rounded border border-light-outline dark:border-dark-outline text-label-md font-label tabular-nums">03:00 PM</button>
+              </div>
+            </div>
+
+            <button type="submit" data-i18n="btn_submit" class="self-start px-7 py-3.5 rounded bg-primary-teal text-light-on-primary text-label-lg font-label">Submit Appointment Request</button>
+          </form>
+
+          <aside class="lg:col-span-4 p-6 rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-4">
+            <div class="flex items-center justify-between"><h2 data-i18n="sum_title" class="font-headline text-title-lg">Booking Summary</h2><span data-i18n="status_pending" class="px-2.5 py-1 rounded-full bg-warning text-on-warning text-label-sm font-label">Pending</span></div>
+            <div class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant text-body-sm">
+              <div class="py-2.5 flex justify-between"><span data-i18n="s_type" class="text-light-on-surface-variant dark:text-dark-on-surface-variant">Type</span><span id="sum-type">In-person Consultation</span></div>
+              <div class="py-2.5 flex justify-between"><span data-i18n="s_service" class="text-light-on-surface-variant dark:text-dark-on-surface-variant">Service</span><span id="sum-service">Orthopaedic Evaluation</span></div>
+              <div class="py-2.5 flex justify-between"><span data-i18n="s_date" class="text-light-on-surface-variant dark:text-dark-on-surface-variant">Date</span><span id="sum-date" class="tabular-nums">2026-12-14</span></div>
+              <div class="py-2.5 flex justify-between"><span data-i18n="s_time" class="text-light-on-surface-variant dark:text-dark-on-surface-variant">Time</span><span id="sum-time" class="tabular-nums">09:00 AM</span></div>
+            </div>
+            <div id="confirm-box" data-i18n="confirm" class="hidden p-4 rounded bg-soft-mint dark:bg-dark-tertiary text-deep-teal dark:text-soft-mint text-body-sm">Appointment request submitted with Pending status.</div>
+          </aside>
+        </div>
+      </div>
+    </main>
+
+    <footer class="bg-deep-teal text-soft-mint pt-12 pb-24 border-t border-dark-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-lg"><p class="font-headline text-title-lg">Dr. Abdijalil Abdiwahab Adan · Mogadishu, Somalia</p></div>
+    </footer>
+  </div>
+  <script>
+    const tr={en:{nav_home:"Home",nav_about:"About",nav_expertise:"Expertise",nav_treatments:"3D Anatomy",nav_contact:"Contact",eyebrow:"Clinical Scheduling",title:"Book an Appointment",subtitle:"Select consultation type, date, and available slot. Requests enter with a Pending status.",lbl_type:"Consultation Type",btn_inperson:"In-person Consultation",btn_online:"Online Consultation",lbl_name:"Patient Full Name *",lbl_phone:"Phone / WhatsApp *",lbl_service:"Medical Service",lbl_date:"Preferred Date",lbl_slots:"Available Time Slots",btn_submit:"Submit Appointment Request",sum_title:"Booking Summary",status_pending:"Pending",s_type:"Type",s_service:"Service",s_date:"Date",s_time:"Time",confirm:"Appointment request submitted with Pending status."},so:{nav_home:"Bogga Hore",nav_about:"Ku Saabsan",nav_expertise:"Khabiirnimo",nav_treatments:"3D Lafaha",nav_contact:"Xiriirka",eyebrow:"Jadwalka Caafimaadka",title:"Ballan Qabso",subtitle:"Dooro nooca la-talinta, taariikhda, iyo waqtiga bannaan. Codsigu wuxuu galaa xaalad Sugaya ah.",lbl_type:"Nooca La-talinta",btn_inperson:"La-talin Toos ah",btn_online:"La-talin Online ah",lbl_name:"Magaca Bukaanka oo Buuxa *",lbl_phone:"Telefoon / WhatsApp *",lbl_service:"Adeegga Caafimaad",lbl_date:"Taariikhda La Doonayo",lbl_slots:"Waqtiyada Bannaan",btn_submit:"Dir Codsiga Ballanta",sum_title:"Soo Koobidda Ballanta",status_pending:"Sugaya",s_type:"Nooca",s_service:"Adeegga",s_date:"Taariikhda",s_time:"Waqtiga",confirm:"Codsiga ballanta waa la diray iyadoo leh xaaladda Sugaya."}};
+    function setLang(l){document.documentElement.lang=l;document.getElementById('ab-en').className=l==='en'?"px-3 py-1 rounded-full text-label-md font-label bg-primary-teal text-light-on-primary":"px-3 py-1 rounded-full text-label-md font-label text-light-aqua";document.getElementById('ab-so').className=l==='so'?"px-3 py-1 rounded-full text-label-md font-label bg-primary-teal text-light-on-primary":"px-3 py-1 rounded-full text-label-md font-label text-light-aqua";document.querySelectorAll('[data-i18n]').forEach(e=>{const k=e.getAttribute('data-i18n');if(tr[l][k])e.textContent=tr[l][k];});}
+    function setConsultType(t){document.getElementById('sum-type').textContent=t;document.getElementById('type-inperson').className=t.startsWith('In-person')?"inline-flex items-center gap-2 px-4 py-2 rounded bg-primary-teal text-light-on-primary text-label-lg font-label":"inline-flex items-center gap-2 px-4 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant text-label-lg font-label";document.getElementById('type-online').className=t.startsWith('Online')?"inline-flex items-center gap-2 px-4 py-2 rounded bg-primary-teal text-light-on-primary text-label-lg font-label":"inline-flex items-center gap-2 px-4 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant text-label-lg font-label";}
+    function setSlot(s){document.getElementById('sum-time').textContent=s;}
+    function updateSummary(){document.getElementById('sum-service').textContent=document.getElementById('f-service').value;document.getElementById('sum-date').textContent=document.getElementById('f-date').value;}
+    function submitBooking(e){e.preventDefault();document.getElementById('confirm-box').classList.remove('hidden');}
+    function toggleTheme(){const d=document.documentElement.classList.toggle('dark');document.getElementById('theme-icon').textContent=d?'light_mode':'dark_mode';}
+  </script>
+
+
+</body></html>

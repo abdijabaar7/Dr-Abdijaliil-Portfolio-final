@@ -1,0 +1,230 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dr. Abdijalil — Mobile Portfolio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-teal': '#0A8281',
+        'secondary-teal': '#1EA1A0',
+        'soft-mint': '#EAF7F7',
+        'light-aqua': '#C2EAED',
+        'aqua-teal': '#9CD8D9',
+        'muted-teal': '#6BADB2',
+        'deep-teal': '#061A1B',
+        'success': '#0F766E',
+        'on-success': '#FFFFFF',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#0A8281',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#0A8281',
+        'light-on-secondary': '#FFFFFF',
+        'light-tertiary': '#EAF7F7',
+        'light-on-tertiary': '#0E2425',
+        'light-surface': '#F4FAFA',
+        'light-on-surface': '#0E2425',
+        'light-surface-container': '#FFFFFF',
+        'light-surface-container-low': '#EAF7F7',
+        'light-on-surface-variant': '#3D5A5C',
+        'light-outline': '#6BADB2',
+        'light-outline-variant': '#C2EAED',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'dark-primary': '#9CD8D9',
+        'dark-on-primary': '#061A1B',
+        'dark-secondary': '#1EA1A0',
+        'dark-on-secondary': '#061A1B',
+        'dark-tertiary': '#0E3334',
+        'dark-on-tertiary': '#EAF7F7',
+        'dark-surface': '#061A1B',
+        'dark-on-surface': '#EAF7F7',
+        'dark-surface-container': '#0B292A',
+        'dark-surface-container-low': '#082021',
+        'dark-on-surface-variant': '#9CD8D9',
+        'dark-outline': '#3B6E72',
+        'dark-outline-variant': '#144244',
+        'dark-error': '#FCA5A5',
+        'dark-on-error': '#450A0A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['72px', { lineHeight: '76px', letterSpacing: '-2.0px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['44px', { lineHeight: '52px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface dark:bg-dark-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <header class="sticky top-0 z-40 bg-deep-teal text-soft-mint border-b border-dark-outline-variant">
+      <div class="px-gutter-md h-16 flex items-center justify-between gap-2">
+        <a href="#hero" class="flex items-center gap-2">
+          <div class="w-9 h-9 rounded-md bg-primary-teal text-light-on-primary flex items-center justify-center font-headline text-title-md">AA</div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-soft-mint leading-tight">Dr. Abdijalil</span>
+            <span class="text-label-sm text-aqua-teal">Orthopaedics</span>
+          </div>
+        </a>
+        <div class="flex items-center gap-2">
+          <div class="inline-flex p-0.5 rounded-full bg-dark-surface-container border border-dark-outline">
+            <button type="button" onclick="setLang(&#39;en&#39;)" class="px-2.5 py-1 rounded-full text-label-sm font-label bg-primary-teal text-light-on-primary">EN</button>
+            <button type="button" onclick="setLang(&#39;so&#39;)" class="px-2.5 py-1 rounded-full text-label-sm font-label text-light-aqua">SO</button>
+          </div>
+          <button type="button" onclick="toggleTheme()" aria-label="Toggle theme" class="w-9 h-9 rounded-full border border-dark-outline bg-dark-surface-container flex items-center justify-center">
+            <span id="m-theme-icon" class="material-symbols-outlined text-title-md">dark_mode</span>
+          </button>
+          <button type="button" onclick="toggleMenu()" aria-label="Menu" class="w-9 h-9 rounded border border-dark-outline bg-dark-surface-container flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-lg">menu</span>
+          </button>
+        </div>
+      </div>
+      <nav id="m-drawer" class="hidden px-gutter-md py-4 bg-dark-surface-container border-t border-dark-outline flex-col gap-3 text-label-lg">
+        <a href="#hero" onclick="toggleMenu()" class="text-aqua-teal">Home</a>
+        <a href="../about-doctor/AboutDoctor.html" class="text-light-aqua">About</a>
+        <a href="../medical-expertise/MedicalExpertise.html" class="text-light-aqua">Expertise</a>
+        <a href="../orthopaedic-treatments-mobile/OrthopaedicTreatmentsMobile.html" class="text-light-aqua">3D Anatomy</a>
+        <a href="../appointment-booking-mobile/AppointmentBookingMobile.html" class="text-light-aqua">Book Appointment</a>
+      </nav>
+    </header>
+
+    <main class="flex-1">
+      <!-- TEAL MOBILE HERO -->
+      <section id="hero" class="bg-gradient-to-b from-primary-teal to-deep-teal text-light-on-primary px-gutter-md py-8 flex flex-col gap-5">
+        <span class="self-start px-3 py-1 rounded-full bg-deep-teal border border-aqua-teal text-aqua-teal text-label-sm font-label">Mogadishu, Somalia</span>
+        <h1 data-design-text-token="display-xl-mobile" data-i18n="hero_tagline" class="font-display text-display-xl-mobile text-light-on-primary text-balance">
+          Restoring Movement, Renewing Hope.
+        </h1>
+        <p data-i18n="hero_intro" class="text-body-md text-light-on-primary">
+          Dedicated to Orthopaedics and Trauma Care, helping people understand their conditions and make informed decisions about their health.
+        </p>
+        <div class="rounded-xl overflow-hidden border-2 border-aqua-teal bg-deep-teal">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCZdujq6vrlDsp7zh5ZrFRdy5I7auOaqVdTru3u-6ejFLmgCgB4sxTpSH3BY9p9n1BPaC-j0AwjR8CjShcPZWtFr5cXL8PQdWWQGKP6XyCBGHBd3dii-VCrgvU5DANFMNP5zEvAQ8WLV0BqLf1k6-gHeXy8OHQMtZbPnOk1D_NWIt1iv_YWyPodf8puMG0xuIMbuVJPEy9zm7GFhjdTor9VS9uaSZIL6GQRrtUbF6ff8UyAi7TpZrw68_Ui" alt="Portrait placeholder of Dr. Abdijalil Abdiwahab Adan" class="w-full aspect-[4/5] object-cover object-top">
+          <div class="px-4 py-2.5 bg-deep-teal flex items-center justify-between border-t border-dark-outline">
+            <span class="text-label-sm text-aqua-teal">Dr. Abdijalil Abdiwahab Adan · Placeholder</span>
+            <span class="text-label-sm font-label text-soft-mint">MD</span>
+          </div>
+        </div>
+        <div class="flex flex-col gap-3">
+          <a href="../appointment-booking-mobile/AppointmentBookingMobile.html" class="w-full py-3.5 rounded bg-light-on-primary text-deep-teal text-center text-label-lg font-label">Book Appointment</a>
+          <a href="../orthopaedic-treatments-mobile/OrthopaedicTreatmentsMobile.html" class="w-full py-3.5 rounded border border-aqua-teal bg-deep-teal text-light-on-primary text-center text-label-lg font-label">Explore 3D Anatomy</a>
+        </div>
+      </section>
+
+      <!-- DEEP TEAL STATS -->
+      <section class="bg-deep-teal text-soft-mint px-gutter-md py-6 grid grid-cols-3 gap-3 border-y border-dark-outline text-center">
+        <div><p class="font-headline text-headline-lg-mobile text-aqua-teal tabular-nums">1,000+</p><p class="text-label-sm text-light-aqua">Patients</p></div>
+        <div><p class="font-headline text-headline-lg-mobile text-soft-mint tabular-nums">2+</p><p class="text-label-sm text-light-aqua">Years Exp.</p></div>
+        <div><p class="font-headline text-headline-lg-mobile text-aqua-teal tabular-nums">4.5/5</p><p class="text-label-sm text-light-aqua">Rating</p></div>
+      </section>
+
+      <!-- 3D SKELETON PREVIEW MOBILE -->
+      <section class="bg-dark-surface-container-low text-soft-mint px-gutter-md py-8 flex flex-col gap-4">
+        <p class="text-label-md font-label uppercase text-aqua-teal">3D Skeleton Rig · GLTF Ready</p>
+        <h2 class="font-headline text-headline-lg-mobile text-soft-mint">Interactive Anatomy</h2>
+        <div class="grid grid-cols-4 gap-2">
+          <button type="button" onclick="pickM(&#39;Spine&#39;)" class="py-2 rounded bg-dark-surface-container border border-dark-outline text-light-aqua text-label-sm font-label">Spine</button>
+          <button type="button" onclick="pickM(&#39;Shoulder&#39;)" class="py-2 rounded bg-dark-surface-container border border-dark-outline text-light-aqua text-label-sm font-label">Shoulder</button>
+          <button type="button" onclick="pickM(&#39;Hip&#39;)" class="py-2 rounded bg-dark-surface-container border border-dark-outline text-light-aqua text-label-sm font-label">Hip</button>
+          <button type="button" onclick="pickM(&#39;Knee&#39;)" class="py-2 rounded bg-primary-teal text-light-on-primary text-label-sm font-label">Knee</button>
+        </div>
+        <div class="p-4 rounded-md bg-dark-surface-container border border-dark-outline">
+          <p id="m-bone-title" class="font-headline text-title-md text-aqua-teal">Knee Joint &amp; Ligaments</p>
+          <p class="text-body-sm text-light-aqua mt-1">Educational overview only — does not replace clinical diagnosis.</p>
+        </div>
+      </section>
+
+      <!-- PRIMARY TEAL CTA -->
+      <section class="bg-primary-teal text-light-on-primary px-gutter-md py-8 flex flex-col gap-4">
+        <h2 class="font-headline text-headline-lg-mobile text-light-on-primary">Find the Right Orthopaedic Care for You.</h2>
+        <a href="../appointment-booking-mobile/AppointmentBookingMobile.html" class="w-full py-3.5 rounded bg-light-on-primary text-deep-teal text-center text-label-lg font-label">Book Appointment</a>
+      </section>
+    </main>
+
+    <footer class="bg-deep-teal text-soft-mint px-gutter-md pt-8 pb-24 flex flex-col gap-2">
+      <p class="font-headline text-title-md">Dr. Abdijalil Abdiwahab Adan</p>
+      <p class="text-body-sm text-light-aqua">Mogadishu, Somalia · +252 [Phone Placeholder]</p>
+    </footer>
+
+    <a href="../contact/Contact.html" aria-label="WhatsApp" class="fixed bottom-4 right-4 z-40 inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-full bg-success text-on-success shadow-lg">
+      <span class="material-symbols-outlined text-title-md">chat</span><span class="text-label-md font-label">WhatsApp</span>
+    </a>
+  </div>
+  <script>
+    const t={en:{hero_tagline:"Restoring Movement, Renewing Hope.",hero_intro:"Dedicated to Orthopaedics and Trauma Care, helping people understand their conditions and make informed decisions about their health."},so:{hero_tagline:"Soo Celinta Dhaqdhaqaaqa, Cusboonaysiinta Rajada.",hero_intro:"U heellan daryeelka lafaha iyo dhaawacyada, ka caawinta dadka inay fahmaan xaaladdooda."}};
+    function setLang(l){document.documentElement.lang=l;document.querySelectorAll('[data-i18n]').forEach(e=>{const k=e.getAttribute('data-i18n');if(t[l][k])e.textContent=t[l][k];});}
+    function toggleTheme(){const d=document.documentElement.classList.toggle('dark');document.getElementById('m-theme-icon').textContent=d?'light_mode':'dark_mode';}
+    function toggleMenu(){const d=document.getElementById('m-drawer');d.classList.toggle('hidden');d.classList.toggle('flex');}
+    function pickM(b){document.getElementById('m-bone-title').textContent=b+" Anatomy & Care";}
+  </script>
+
+
+</body></html>

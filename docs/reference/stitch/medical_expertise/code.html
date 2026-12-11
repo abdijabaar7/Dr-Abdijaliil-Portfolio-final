@@ -1,0 +1,221 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Medical Expertise — Dr. Abdijalil Abdiwahab Adan</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-teal': '#0A8281',
+        'secondary-teal': '#1EA1A0',
+        'soft-mint': '#EAF7F7',
+        'light-aqua': '#C2EAED',
+        'aqua-teal': '#9CD8D9',
+        'muted-teal': '#6BADB2',
+        'deep-teal': '#061A1B',
+        'success': '#0F766E',
+        'on-success': '#FFFFFF',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#0A8281',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#0A8281',
+        'light-on-secondary': '#FFFFFF',
+        'light-tertiary': '#EAF7F7',
+        'light-on-tertiary': '#0E2425',
+        'light-surface': '#F4FAFA',
+        'light-on-surface': '#0E2425',
+        'light-surface-container': '#FFFFFF',
+        'light-surface-container-low': '#EAF7F7',
+        'light-on-surface-variant': '#3D5A5C',
+        'light-outline': '#6BADB2',
+        'light-outline-variant': '#C2EAED',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'dark-primary': '#9CD8D9',
+        'dark-on-primary': '#061A1B',
+        'dark-secondary': '#1EA1A0',
+        'dark-on-secondary': '#061A1B',
+        'dark-tertiary': '#0E3334',
+        'dark-on-tertiary': '#EAF7F7',
+        'dark-surface': '#061A1B',
+        'dark-on-surface': '#EAF7F7',
+        'dark-surface-container': '#0B292A',
+        'dark-surface-container-low': '#082021',
+        'dark-on-surface-variant': '#9CD8D9',
+        'dark-outline': '#3B6E72',
+        'dark-outline-variant': '#144244',
+        'dark-error': '#FCA5A5',
+        'dark-on-error': '#450A0A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['72px', { lineHeight: '76px', letterSpacing: '-2.0px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['44px', { lineHeight: '52px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; vertical-align: middle; }
+    @keyframes fadeUpIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+    .motion-reveal { animation: fadeUpIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    @media (prefers-reduced-motion: reduce) { .motion-reveal { animation: none !important; } }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface dark:bg-dark-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <header class="sticky top-0 z-40 bg-deep-teal text-soft-mint border-b border-dark-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-lg h-20 flex items-center justify-between gap-4">
+        <a href="../homepage-desktop/HomepageDesktop.html" class="flex items-center gap-3 shrink-0">
+          <div class="w-10 h-10 rounded-md bg-primary-teal text-light-on-primary flex items-center justify-center font-headline text-title-md">AA</div>
+          <span class="font-headline text-title-md text-soft-mint">Dr. Abdijalil</span>
+        </a>
+        <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-6">
+          <a href="../homepage-desktop/HomepageDesktop.html" data-i18n="nav_home" class="text-label-lg font-label text-light-aqua">Home</a>
+          <a href="../about-doctor/AboutDoctor.html" data-i18n="nav_about" class="text-label-lg font-label text-light-aqua">About</a>
+          <a href="MedicalExpertise.html" data-i18n="nav_expertise" class="text-label-lg font-label text-aqua-teal">Expertise</a>
+          <a href="../orthopaedic-treatments/OrthopaedicTreatments.html" data-i18n="nav_treatments" class="text-label-lg font-label text-light-aqua">3D Anatomy</a>
+          <a href="../patient-testimonials/PatientTestimonials.html" data-i18n="nav_testimonials" class="text-label-lg font-label text-light-aqua">Testimonials</a>
+          <a href="../contact/Contact.html" data-i18n="nav_contact" class="text-label-lg font-label text-light-aqua">Contact</a>
+        </nav>
+        <div class="flex items-center gap-2.5">
+          <div class="inline-flex p-0.5 rounded-full bg-dark-surface-container border border-dark-outline">
+            <button type="button" id="me-en" onclick="setLang(&#39;en&#39;)" class="px-3 py-1 rounded-full text-label-md font-label bg-primary-teal text-light-on-primary">EN</button>
+            <button type="button" id="me-so" onclick="setLang(&#39;so&#39;)" class="px-3 py-1 rounded-full text-label-md font-label text-light-aqua">SO</button>
+          </div>
+          <button type="button" onclick="toggleTheme()" aria-label="Toggle theme" class="w-10 h-10 rounded-full border border-dark-outline bg-dark-surface-container flex items-center justify-center">
+            <span id="theme-icon" class="material-symbols-outlined text-title-lg">dark_mode</span>
+          </button>
+          <a href="../appointment-booking/AppointmentBooking.html" data-i18n="cta_book" class="hidden sm:inline-flex px-5 py-2.5 rounded bg-aqua-teal text-deep-teal text-label-lg font-label">Book Appointment</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 py-16">
+      <div class="max-w-7xl mx-auto px-gutter-lg flex flex-col gap-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center motion-reveal">
+          <div class="lg:col-span-6 flex flex-col gap-3">
+            <p data-i18n="eyebrow" class="text-label-md font-label uppercase text-light-on-surface-variant dark:text-dark-primary">Clinical Specialties</p>
+            <h1 data-design-text-token="display-md" data-i18n="title" class="font-display text-display-md text-light-on-surface dark:text-dark-on-surface">Medical Expertise</h1>
+            <p data-i18n="subtitle" class="text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant">Structured orthopaedic and trauma care across 8 core clinical areas.</p>
+          </div>
+          <div class="lg:col-span-6 overflow-hidden rounded-xl border border-light-outline-variant dark:border-dark-outline-variant">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBZ8IGQe4idi01DjIH4uFdn4jhH5UZh8Igw20S7M3hpUyojbxhOFhXjeUzPCzZABPVUxjaXc_Eu4rBiXniq4xUt67BCjmVoGUMub68yrxeayMUu4nXgrnf9yTNSfjQ6VlQRCFC7-EAF2vap569whmeicRvfRVTkeopEvPmG0afdNWCH89eAUKS76M0b4w8sH1H72NHpQ32IrrK3_58eOP7ijgk_v1TOKmuhhvgS01lEnC0Uh0lwg7piNZMy2rNrVMeMUlg" alt="Orthopaedic biomechanics diagram in teal" class="w-full aspect-video object-cover">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+          <article class="motion-reveal p-6 rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col justify-between gap-4 hover:border-primary-teal transition-colors">
+            <div><span class="material-symbols-outlined text-light-primary dark:text-dark-primary">orthopedics</span><h2 data-i18n="s1_t" class="font-headline text-title-lg mt-2">Orthopaedics</h2><p data-i18n="s1_d" class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1 text-balance">Bone, joint, ligament, and tendon care.</p></div>
+            <a href="../orthopaedic-treatments/OrthopaedicTreatments.html" data-i18n="learn" class="text-label-lg font-label text-light-primary dark:text-dark-primary hover:underline">Learn More →</a>
+          </article>
+          <article class="motion-reveal p-6 rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col justify-between gap-4 hover:border-primary-teal transition-colors">
+            <div><span class="material-symbols-outlined text-light-primary dark:text-dark-primary">emergency</span><h2 data-i18n="s2_t" class="font-headline text-title-lg mt-2">Trauma Care</h2><p data-i18n="s2_d" class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1 text-balance">Rapid injury evaluation &amp; stabilization.</p></div>
+            <a href="../orthopaedic-treatments/OrthopaedicTreatments.html" data-i18n="learn" class="text-label-lg font-label text-light-primary dark:text-dark-primary hover:underline">Learn More →</a>
+          </article>
+          <article class="motion-reveal p-6 rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col justify-between gap-4 hover:border-primary-teal transition-colors">
+            <div><span class="material-symbols-outlined text-light-primary dark:text-dark-primary">accessibility_new</span><h2 data-i18n="s3_t" class="font-headline text-title-lg mt-2">Musculoskeletal</h2><p data-i18n="s3_d" class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1 text-balance">Posture, tendonitis, and mobility care.</p></div>
+            <a href="../orthopaedic-treatments/OrthopaedicTreatments.html" data-i18n="learn" class="text-label-lg font-label text-light-primary dark:text-dark-primary hover:underline">Learn More →</a>
+          </article>
+          <article class="motion-reveal p-6 rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col justify-between gap-4 hover:border-primary-teal transition-colors">
+            <div><span class="material-symbols-outlined text-light-primary dark:text-dark-primary">healing</span><h2 data-i18n="s4_t" class="font-headline text-title-lg mt-2">Fracture Care</h2><p data-i18n="s4_d" class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1 text-balance">Alignment, casting, and bone healing.</p></div>
+            <a href="../orthopaedic-treatments/OrthopaedicTreatments.html" data-i18n="learn" class="text-label-lg font-label text-light-primary dark:text-dark-primary hover:underline">Learn More →</a>
+          </article>
+          <article class="motion-reveal p-6 rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col justify-between gap-4 hover:border-primary-teal transition-colors">
+            <div><span class="material-symbols-outlined text-light-primary dark:text-dark-primary">rheumatology</span><h2 data-i18n="s5_t" class="font-headline text-title-lg mt-2">Joint Conditions</h2><p data-i18n="s5_d" class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1 text-balance">Osteoarthritis, swelling, and stiffness.</p></div>
+            <a href="../orthopaedic-treatments/OrthopaedicTreatments.html" data-i18n="learn" class="text-label-lg font-label text-light-primary dark:text-dark-primary hover:underline">Learn More →</a>
+          </article>
+          <article class="motion-reveal p-6 rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col justify-between gap-4 hover:border-primary-teal transition-colors">
+            <div><span class="material-symbols-outlined text-light-primary dark:text-dark-primary">directions_walk</span><h2 data-i18n="s6_t" class="font-headline text-title-lg mt-2">Knee Conditions</h2><p data-i18n="s6_d" class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1 text-balance">Meniscus, ACL/MCL, and patellar pain.</p></div>
+            <a href="../orthopaedic-treatments/OrthopaedicTreatments.html" data-i18n="learn" class="text-label-lg font-label text-light-primary dark:text-dark-primary hover:underline">Learn More →</a>
+          </article>
+          <article class="motion-reveal p-6 rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col justify-between gap-4 hover:border-primary-teal transition-colors">
+            <div><span class="material-symbols-outlined text-light-primary dark:text-dark-primary">personal_injury</span><h2 data-i18n="s7_t" class="font-headline text-title-lg mt-2">Hip Conditions</h2><p data-i18n="s7_d" class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1 text-balance">Hip fractures, bursitis, and gait rehab.</p></div>
+            <a href="../orthopaedic-treatments/OrthopaedicTreatments.html" data-i18n="learn" class="text-label-lg font-label text-light-primary dark:text-dark-primary hover:underline">Learn More →</a>
+          </article>
+          <article class="motion-reveal p-6 rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col justify-between gap-4 hover:border-primary-teal transition-colors">
+            <div><span class="material-symbols-outlined text-light-primary dark:text-dark-primary">fitness_center</span><h2 data-i18n="s8_t" class="font-headline text-title-lg mt-2">Shoulder Care</h2><p data-i18n="s8_d" class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1 text-balance">Rotator cuff, dislocation, and clavicle.</p></div>
+            <a href="../orthopaedic-treatments/OrthopaedicTreatments.html" data-i18n="learn" class="text-label-lg font-label text-light-primary dark:text-dark-primary hover:underline">Learn More →</a>
+          </article>
+        </div>
+      </div>
+    </main>
+
+    <footer class="bg-deep-teal text-soft-mint pt-12 pb-24 border-t border-dark-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-lg flex flex-col sm:flex-row justify-between gap-2"><p class="font-headline text-title-lg">Dr. Abdijalil Abdiwahab Adan · Mogadishu</p><p data-i18n="footer_tag" class="text-body-sm text-light-aqua">Find the Right Orthopaedic Care for You.</p></div>
+    </footer>
+  </div>
+  <script>
+    const tr={en:{nav_home:"Home",nav_about:"About",nav_expertise:"Expertise",nav_treatments:"3D Anatomy",nav_testimonials:"Testimonials",nav_contact:"Contact",cta_book:"Book Appointment",eyebrow:"Clinical Specialties",title:"Medical Expertise",subtitle:"Structured orthopaedic and trauma care across 8 core clinical areas.",s1_t:"Orthopaedics",s1_d:"Bone, joint, ligament, and tendon care.",s2_t:"Trauma Care",s2_d:"Rapid injury evaluation & stabilization.",s3_t:"Musculoskeletal",s3_d:"Posture, tendonitis, and mobility care.",s4_t:"Fracture Care",s4_d:"Alignment, casting, and bone healing.",s5_t:"Joint Conditions",s5_d:"Osteoarthritis, swelling, and stiffness.",s6_t:"Knee Conditions",s6_d:"Meniscus, ACL/MCL, and patellar pain.",s7_t:"Hip Conditions",s7_d:"Hip fractures, bursitis, and gait rehab.",s8_t:"Shoulder Care",s8_d:"Rotator cuff, dislocation, and clavicle.",learn:"Learn More →",footer_tag:"Find the Right Orthopaedic Care for You."},so:{nav_home:"Bogga Hore",nav_about:"Ku Saabsan",nav_expertise:"Khabiirnimo",nav_treatments:"3D Lafaha",nav_testimonials:"Faallooyinka",nav_contact:"Xiriirka",cta_book:"Ballan Qabso",eyebrow:"Takhasusyada Caafimaadka",title:"Khabiirnimada Caafimaad",subtitle:"Daryeelka lafaha iyo dhaawacyada oo ku dhisan 8 qaybood oo muhiim ah.",s1_t:"Lafaha",s1_d:"Daryeelka lafaha, kala-goysyada, iyo seedaha.",s2_t:"Daryeelka Dhaawaca",s2_d:"Qiimeyn degdeg ah iyo xasilin dhaawac.",s3_t:"Murqaha & Lafaha",s3_d:"Habka socodka, seedaha, iyo dhaqdhaqaaqa.",s4_t:"Maareynta Jabka",s4_d:"Toosinta lafaha, kabista, iyo bogsashada.",s5_t:"Kala-goysyada",s5_d:"Xanuunka kala-goysyada iyo bararka.",s6_t:"Xaaladaha Jilibka",s6_d:"Dhaawaca seedaha jilibka iyo xanuunka.",s7_t:"Xaaladaha Miskaha",s7_d:"Jabka miskaha iyo baxnaaninta socodka.",s8_t:"Daryeelka Garabka",s8_d:"Murqaha garabka iyo kala-baxa.",learn:"Faahfaahin →",footer_tag:"Hel Daryeelka Lafaha ee Ku Habboon."}};
+    function setLang(l){document.documentElement.lang=l;document.getElementById('me-en').className=l==='en'?"px-3 py-1 rounded-full text-label-md font-label bg-primary-teal text-light-on-primary":"px-3 py-1 rounded-full text-label-md font-label text-light-aqua";document.getElementById('me-so').className=l==='so'?"px-3 py-1 rounded-full text-label-md font-label bg-primary-teal text-light-on-primary":"px-3 py-1 rounded-full text-label-md font-label text-light-aqua";document.querySelectorAll('[data-i18n]').forEach(e=>{const k=e.getAttribute('data-i18n');if(tr[l][k])e.textContent=tr[l][k];});}
+    function toggleTheme(){const d=document.documentElement.classList.toggle('dark');document.getElementById('theme-icon').textContent=d?'light_mode':'dark_mode';}
+  </script>
+
+
+</body></html>

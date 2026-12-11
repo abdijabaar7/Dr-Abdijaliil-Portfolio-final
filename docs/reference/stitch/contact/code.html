@@ -1,0 +1,209 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — Dr. Abdijalil Abdiwahab Adan</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-teal': '#0A8281',
+        'secondary-teal': '#1EA1A0',
+        'soft-mint': '#EAF7F7',
+        'light-aqua': '#C2EAED',
+        'aqua-teal': '#9CD8D9',
+        'muted-teal': '#6BADB2',
+        'deep-teal': '#061A1B',
+        'success': '#0F766E',
+        'on-success': '#FFFFFF',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#0A8281',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#0A8281',
+        'light-on-secondary': '#FFFFFF',
+        'light-tertiary': '#EAF7F7',
+        'light-on-tertiary': '#0E2425',
+        'light-surface': '#F4FAFA',
+        'light-on-surface': '#0E2425',
+        'light-surface-container': '#FFFFFF',
+        'light-surface-container-low': '#EAF7F7',
+        'light-on-surface-variant': '#3D5A5C',
+        'light-outline': '#6BADB2',
+        'light-outline-variant': '#C2EAED',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'dark-primary': '#9CD8D9',
+        'dark-on-primary': '#061A1B',
+        'dark-secondary': '#1EA1A0',
+        'dark-on-secondary': '#061A1B',
+        'dark-tertiary': '#0E3334',
+        'dark-on-tertiary': '#EAF7F7',
+        'dark-surface': '#061A1B',
+        'dark-on-surface': '#EAF7F7',
+        'dark-surface-container': '#0B292A',
+        'dark-surface-container-low': '#082021',
+        'dark-on-surface-variant': '#9CD8D9',
+        'dark-outline': '#3B6E72',
+        'dark-outline-variant': '#144244',
+        'dark-error': '#FCA5A5',
+        'dark-on-error': '#450A0A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['72px', { lineHeight: '76px', letterSpacing: '-2.0px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['44px', { lineHeight: '52px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface dark:bg-dark-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <header class="sticky top-0 z-40 bg-deep-teal text-soft-mint border-b border-dark-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-lg h-20 flex items-center justify-between gap-4">
+        <a href="../homepage-desktop/HomepageDesktop.html" class="flex items-center gap-3 shrink-0">
+          <div class="w-10 h-10 rounded-md bg-primary-teal text-light-on-primary flex items-center justify-center font-headline text-title-md">AA</div>
+          <span class="font-headline text-title-md text-soft-mint">Dr. Abdijalil</span>
+        </a>
+        <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-6">
+          <a href="../homepage-desktop/HomepageDesktop.html" data-i18n="nav_home" class="text-label-lg font-label text-light-aqua">Home</a>
+          <a href="../about-doctor/AboutDoctor.html" data-i18n="nav_about" class="text-label-lg font-label text-light-aqua">About</a>
+          <a href="../medical-expertise/MedicalExpertise.html" data-i18n="nav_expertise" class="text-label-lg font-label text-light-aqua">Expertise</a>
+          <a href="../orthopaedic-treatments/OrthopaedicTreatments.html" data-i18n="nav_treatments" class="text-label-lg font-label text-light-aqua">3D Anatomy</a>
+          <a href="Contact.html" data-i18n="nav_contact" class="text-label-lg font-label text-aqua-teal">Contact</a>
+        </nav>
+        <div class="flex items-center gap-2.5">
+          <div class="inline-flex p-0.5 rounded-full bg-dark-surface-container border border-dark-outline">
+            <button type="button" id="c-en" onclick="setLang(&#39;en&#39;)" class="px-3 py-1 rounded-full text-label-md font-label bg-primary-teal text-light-on-primary">EN</button>
+            <button type="button" id="c-so" onclick="setLang(&#39;so&#39;)" class="px-3 py-1 rounded-full text-label-md font-label text-light-aqua">SO</button>
+          </div>
+          <button type="button" onclick="toggleTheme()" aria-label="Toggle theme" class="w-10 h-10 rounded-full border border-dark-outline bg-dark-surface-container flex items-center justify-center">
+            <span id="theme-icon" class="material-symbols-outlined text-title-lg">dark_mode</span>
+          </button>
+          <a href="../appointment-booking/AppointmentBooking.html" data-i18n="cta_book" class="hidden sm:inline-flex px-5 py-2.5 rounded bg-aqua-teal text-deep-teal text-label-lg font-label">Book Appointment</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 py-16">
+      <div class="max-w-7xl mx-auto px-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-10">
+        <div class="lg:col-span-5 flex flex-col gap-6">
+          <div>
+            <p data-i18n="eyebrow" class="text-label-md font-label uppercase text-light-on-surface-variant dark:text-dark-primary">Clinic Contact</p>
+            <h1 data-design-text-token="display-md" data-i18n="title" class="font-display text-display-md text-light-on-surface dark:text-dark-on-surface mt-1">Get in Touch</h1>
+            <p data-i18n="subtitle" class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mt-2">Mogadishu, Somalia. Reach out for orthopaedic inquiries or referral coordination.</p>
+          </div>
+          <div class="flex flex-col gap-4">
+            <div class="p-4 rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex items-center gap-3">
+              <span class="material-symbols-outlined text-light-primary dark:text-dark-primary">call</span>
+              <div><p data-i18n="lbl_phone" class="text-label-md font-label">Phone</p><p class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">+252 [Phone Placeholder]</p></div>
+            </div>
+            <div class="p-4 rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex items-center gap-3">
+              <span class="material-symbols-outlined text-success">chat</span>
+              <div><p class="text-label-md font-label">WhatsApp</p><p class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">+252 [WhatsApp Placeholder]</p></div>
+            </div>
+            <div class="p-4 rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex items-center gap-3">
+              <span class="material-symbols-outlined text-light-primary dark:text-dark-primary">location_on</span>
+              <div><p data-i18n="lbl_addr" class="text-label-md font-label">Clinic Address</p><p class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">[Editable Placeholder — Mogadishu Clinic Location]</p></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 flex flex-col gap-6">
+          <form onsubmit="event.preventDefault();document.getElementById(&#39;c-ok&#39;).classList.remove(&#39;hidden&#39;);" class="p-6 rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-4">
+            <h2 data-i18n="form_title" class="font-headline text-title-lg">Send a Message</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <label class="flex flex-col gap-1"><span data-i18n="f_name" class="text-label-md font-label">Full Name</span><input type="text" required placeholder="Your name" class="px-3.5 py-2.5 rounded border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface"></label>
+              <label class="flex flex-col gap-1"><span data-i18n="f_info" class="text-label-md font-label">Phone or Email</span><input type="text" required placeholder="Contact info" class="px-3.5 py-2.5 rounded border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface"></label>
+            </div>
+            <label class="flex flex-col gap-1"><span data-i18n="f_msg" class="text-label-md font-label">Message</span><textarea rows="4" required placeholder="How can we assist you?" class="px-3.5 py-2.5 rounded border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface"></textarea></label>
+            <button type="submit" data-i18n="f_btn" class="self-start px-6 py-3 rounded bg-primary-teal text-light-on-primary text-label-lg font-label">Send Inquiry</button>
+            <p id="c-ok" data-i18n="f_ok" class="hidden text-body-sm text-success">Message queued for clinic review.</p>
+          </form>
+          <div class="p-8 rounded-lg bg-soft-mint dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col items-center justify-center text-center gap-2 min-h-[160px]">
+            <span class="material-symbols-outlined text-headline-md text-light-primary dark:text-dark-primary">map</span>
+            <p data-i18n="map_t" class="font-headline text-title-md">Google Maps Location Placeholder</p>
+            <p data-i18n="map_d" class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Mogadishu, Somalia — Verified clinic coordinates will be embedded here.</p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="bg-deep-teal text-soft-mint pt-12 pb-24 border-t border-dark-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-lg"><p class="font-headline text-title-lg">Dr. Abdijalil Abdiwahab Adan · Mogadishu, Somalia</p></div>
+    </footer>
+  </div>
+  <script>
+    const tr={en:{nav_home:"Home",nav_about:"About",nav_expertise:"Expertise",nav_treatments:"3D Anatomy",nav_contact:"Contact",cta_book:"Book Appointment",eyebrow:"Clinic Contact",title:"Get in Touch",subtitle:"Mogadishu, Somalia. Reach out for orthopaedic inquiries or referral coordination.",lbl_phone:"Phone",lbl_addr:"Clinic Address",form_title:"Send a Message",f_name:"Full Name",f_info:"Phone or Email",f_msg:"Message",f_btn:"Send Inquiry",f_ok:"Message queued for clinic review.",map_t:"Google Maps Location Placeholder",map_d:"Mogadishu, Somalia — Verified clinic coordinates will be embedded here."},so:{nav_home:"Bogga Hore",nav_about:"Ku Saabsan",nav_expertise:"Khabiirnimo",nav_treatments:"3D Lafaha",nav_contact:"Xiriirka",cta_book:"Ballan Qabso",eyebrow:"Xiriirka Rugta",title:"Nala Soo Xiriir",subtitle:"Muqdisho, Soomaaliya. Nagu soo xiriir wixii su'aalo ah ee ku saabsan lafaha ama gudbinta bukaanka.",lbl_phone:"Telefoonka",lbl_addr:"Cinwaanka Rugta",form_title:"Dir Fariin",f_name:"Magaca oo Buuxa",f_info:"Telefoon ama Email",f_msg:"Fariinta",f_btn:"Dir Fariinta",f_ok:"Fariintaada waa la diiwaan geliyay.",map_t:"Goobta Khariidadda Google (Tusaale)",map_d:"Muqdisho, Soomaaliya — Xogta rasmiga ah ee goobta ayaa halkan lagu dari doonaa."}};
+    function setLang(l){document.documentElement.lang=l;document.getElementById('c-en').className=l==='en'?"px-3 py-1 rounded-full text-label-md font-label bg-primary-teal text-light-on-primary":"px-3 py-1 rounded-full text-label-md font-label text-light-aqua";document.getElementById('c-so').className=l==='so'?"px-3 py-1 rounded-full text-label-md font-label bg-primary-teal text-light-on-primary":"px-3 py-1 rounded-full text-label-md font-label text-light-aqua";document.querySelectorAll('[data-i18n]').forEach(e=>{const k=e.getAttribute('data-i18n');if(tr[l][k])e.textContent=tr[l][k];});}
+    function toggleTheme(){const d=document.documentElement.classList.toggle('dark');document.getElementById('theme-icon').textContent=d?'light_mode':'dark_mode';}
+  </script>
+
+
+</body></html>

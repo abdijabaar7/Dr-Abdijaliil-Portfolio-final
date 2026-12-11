@@ -1,0 +1,69 @@
+"use client";
+import Link from "next/link";
+import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
+import { useGSAP } from "@gsap/react";
+import { messages, type Locale } from "./messages-utf8";
+
+const routes = ["", "about", "expertise", "treatments", "testimonials", "contact"] as const;
+export function Site({ locale, slug }: { locale: Locale; slug: string[] }) {
+  const t = messages[locale];
+  const path = slug[0] ?? "";
+  const [theme, setTheme] = useState<"light" | "dark">("light");
+  const [menu, setMenu] = useState(false);
+  useEffect(() => {
+    const saved = localStorage.getItem("theme");
+    const initial = saved === "dark" || saved === "light" ? saved : (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    document.documentElement.dataset.theme = initial; requestAnimationFrame(() => setTheme(initial));
+  }, []);
+  function toggleTheme() {
+    const next = theme === "light" ? "dark" : "light";
+    setTheme(next); document.documentElement.dataset.theme = next; localStorage.setItem("theme", next);
+  }
+  const href = (route: string, lang = locale) => `/${lang}${route ? `/${route}` : ""}`;
+  const navItems = routes.map((key, i) => ({ key, label: i === 0 ? t.nav.home : t.nav[key as keyof typeof t.nav] }));  const mainRef = useRef<HTMLElement>(null);
+  useGSAP(() => {
+    let active = true;
+    let animationContext: { revert: () => void } | undefined;
+    Promise.all([import("gsap"), import("gsap/ScrollTrigger")]).then(([core, plugin]) => {
+      if (!active || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const { gsap } = core;
+      gsap.registerPlugin(plugin.ScrollTrigger);
+      animationContext = gsap.context(() => {
+        gsap.fromTo(".hero-copy > .eyebrow, .hero h1, .hero-subtitle, .hero-intro, .hero-actions, .hero-metrics", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, stagger: 0.08, ease: "power3.out", clearProps: "all" });
+        gsap.fromTo(".hero .portrait-frame", { clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0% 0)", duration: 0.7, delay: 0.25, ease: "power3.out" });
+        gsap.utils.toArray<HTMLElement>(".intro-section, .expertise-card, .content-grid, .anatomy-copy, .form-card, .testimonial-section").forEach((element) => {
+          gsap.fromTo(element, { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "power2.out", scrollTrigger: { trigger: element, start: "top 82%", once: true } });
+        });
+      }, mainRef);
+    });
+    return () => { active = false; animationContext?.revert(); };
+  }, { scope: mainRef });
+  const isAdmin = slug[0] === "admin";
+  const heading = path === "about" ? t.nav.about : path === "expertise" ? t.expertiseTitle : path === "treatments" || path === "anatomy" ? (path === "anatomy" ? t.anatomyTitle : t.treatmentsTitle) : path === "testimonials" ? t.testimonialsTitle : path === "booking" ? t.bookingTitle : path === "contact" ? t.contactTitle : isAdmin ? (slug[1] === "login" ? t.loginTitle : t.dashboard) : "";
+  return <>
+    <header className="topbar"><div className="nav-wrap">
+      <Link className="brand" href={href("")} aria-label={t.footer}><span className="brand-mark">A</span><span><b>Dr. Abdijalil</b><small>ORTHOPAEDICS Â· TRAUMA CARE</small></span></Link>
+      <button className="menu-toggle" onClick={() => setMenu(!menu)} aria-label={t.menu} aria-expanded={menu}>{"\u2630"}</button>
+      <nav className={menu ? "nav-links open" : "nav-links"} aria-label="Main navigation">{isAdmin ? <Link href={href("admin")}>{t.dashboard}</Link> : navItems.map(item => <Link key={item.key} aria-current={path === item.key ? "page" : undefined} href={href(item.key)}>{item.label}</Link>)}<Link className="button button-small" href={href(isAdmin ? "admin/login" : "booking")}>{isAdmin ? t.admin : t.nav.book}</Link></nav>
+      <div className="utilities"><Link href={href(path, locale === "en" ? "so" : "en")} className="lang-switch" aria-label={t.language}>{locale === "en" ? "SO" : "EN"}</Link><button className="icon-button" aria-label={t.theme} onClick={toggleTheme}>{theme === "dark" ? "\u263c" : "\u25d0"}</button></div>
+    </div></header>
+    <main ref={mainRef}>
+      {heading ? <section className="page-title"><span className="eyebrow">{t.eyebrow}</span><h1>{heading}</h1></section> : null}
+      {!path && !isAdmin && <>
+        <section className="hero"><div className="hero-copy"><span className="eyebrow"><i className="status-dot" />{t.eyebrow}</span><h1>{t.hero}</h1><p className="hero-subtitle">{t.sub}</p><p className="hero-intro">{t.intro}</p><div className="hero-actions"><Link className="button" href={href("booking")}>{t.nav.book}<span>{"\u2192"}</span></Link><Link className="text-link" href={href("about")}>{t.learn}<span>{"\u2192"}</span></Link></div><div className="hero-metrics">{t.stats.map((s,i)=><div key={s}><b>{["1,000+", "2+", "4.5/5"][i]}</b><span>{s}<small> Â· {t.placeholder}</small></span></div>)}</div></div><div className="hero-art"><div className="portrait-frame"><div className="portrait-placeholder"><span className="portrait-monogram">AA</span><span className="portrait-caption">{t.placeholder}</span></div></div><div className="art-stamp"><span>ORTHOPAEDICS</span><b>+</b><span>TRAUMA CARE</span></div><div className="orbit orbit-one"/><div className="orbit orbit-two"/></div></section>
+        <section className="intro-section section-wrap"><div><span className="eyebrow">01 / {t.focus}</span><h2>{t.expertiseTitle}</h2></div><div><p>{t.expertiseSub}</p><Link className="text-link" href={href("expertise")}>{t.explore} <span>{"\u2192"}</span></Link></div></section>
+      </>}
+      {path === "about" && <section className="content-grid section-wrap"><div className="content-lead"><span className="eyebrow">01 / {t.focus}</span><h2>{t.footer}</h2><p>{t.placeholder}</p><div className="profile-facts"><div><span>{t.focus}</span><b>Orthopaedics and Trauma Care</b></div><div><span>{t.location}</span><b>Mogadishu, Somalia</b></div><div><span>{t.credentials}</span><b>{t.placeholder}</b></div><div><span>{t.values}</span><b>{t.placeholder}</b></div></div></div><div className="portrait-card"><div className="portrait-placeholder"><span className="portrait-monogram">AA</span><span className="portrait-caption">{t.placeholder}</span></div></div></section>}
+      {path === "expertise" && <section className="section-wrap"><p className="section-intro">{t.expertiseSub}</p><div className="expertise-grid">{t.areas.map((area,i)=><article className="expertise-card" key={area}><span className="card-index">0{i+1}</span><div className="joint-icon">{["o","+","x","*"][i%4]}</div><h2>{area}</h2><p>{t.placeholder}</p><Link href={href("treatments")} className="text-link">{t.nav.treatments} <span>{"\u2192"}</span></Link></article>)}</div></section>}
+      {(path === "treatments" || path === "anatomy") && <section className="section-wrap anatomy-layout"><div className="anatomy-stage"><div className="stage-top"><span>ANATOMY STUDY Â· 01</span><span className="live-badge">{t.pending}</span></div><Image className="skeleton-illustration" src="/anatomy-stitch-reference.png" alt={t.anatomyBlocked} width={896} height={1200} priority/><div className="stage-controls"><button disabled>{t.front}</button><button disabled>{t.back}</button><span>{t.anatomyBlocked}</span></div></div><div className="anatomy-copy"><span className="eyebrow">{t.educationalAnatomy}</span><h2>{path === "anatomy" ? t.anatomyTitle : t.treatmentsTitle}</h2><p>{t.anatomySub}</p><div className="notice">{t.anatomyBlocked}</div><p className="disclaimer">{t.disclaimer}</p></div></section>}
+      {path === "testimonials" && <section className="section-wrap testimonial-section"><div className="quote-mark">â€œ</div><blockquote>{t.sample}</blockquote><span className="eyebrow">â€” {t.placeholder}</span></section>}
+      {path === "booking" && <section className="section-wrap form-layout"><div className="form-intro"><span className="eyebrow">{t.appointmentRequest}</span><h2>{t.bookingTitle}</h2><p>{t.bookingSub}</p><div className="notice">{t.unavailable}</div></div><form className="form-card" action="#"><label>{t.name}<input required disabled placeholder={t.placeholder}/></label><label>{t.email}<input type="email" required disabled placeholder={t.placeholder}/></label><label>{t.consultationType}<select disabled><option>{t.placeholder}</option></select></label><label>{t.preferredDate}<input type="date" disabled/></label><label className="full-field">{t.message}<textarea disabled rows={4} placeholder={t.placeholder}/></label><label className="check-row"><input type="checkbox" disabled/> {t.privacyNotice}</label><button className="button" disabled>{t.submit}</button></form></section>}
+      {path === "contact" && <section className="section-wrap form-layout"><div className="form-intro"><span className="eyebrow">CONTACT</span><h2>{t.contactTitle}</h2><p>{t.contactSub}</p><div className="profile-facts"><div><span>{t.location}</span><b>Mogadishu, Somalia</b></div><div><span>{t.emailPhone}</span><b>{t.placeholder}</b></div></div></div><form className="form-card" action="#"><h2>{t.send}</h2><label>{t.name}<input required disabled placeholder={t.placeholder}/></label><label>{t.email}<input type="email" required disabled placeholder={t.placeholder}/></label><label>{t.message}<textarea disabled rows={5} placeholder={t.placeholder}/></label><button className="button" disabled>{t.submit}</button><p className="form-note">{t.unavailable}</p></form></section>}
+      {isAdmin && <section className="section-wrap admin-layout"><aside className="admin-side"><b>DR. ABDIJALIL</b>{[t.dashboard,t.appointments,t.nav.about,t.nav.expertise,t.nav.testimonials,t.gallery,t.settings].map(x=><a key={x}>{x}<span>â€º</span></a>)}</aside><div className="admin-main"><span className="eyebrow">{t.administration}</span><h2>{slug[1] === "login" ? t.loginTitle : t.dashboard}</h2><p>{t.loginSub}</p><div className="notice">{t.pending}: {t.unavailable}</div>{slug[1] !== "login" && <><div className="admin-stats">{[t.appointments,t.pending,t.confirmed].map(x=><article key={x}><span>{x}</span><b>â€”</b></article>)}</div><div className="form-card"><h3>{t.appointments}</h3><p>{t.unavailable}</p></div></>}</div></section>}
+      <section className="disclaimer-band"><span>{"\u2192"}</span><p>{t.disclaimer}</p></section>
+    </main>
+    <footer className="footer"><div><Link className="brand" href={href("")}><span className="brand-mark">A</span><span><b>{t.footer}</b><small>ORTHOPAEDICS Â· TRAUMA CARE</small></span></Link><p>Mogadishu, Somalia</p></div><div className="footer-links"><Link href={href("expertise")}>{t.nav.expertise}</Link><Link href={href("anatomy")}>{t.anatomyTitle}</Link><Link href={href("contact")}>{t.nav.contact}</Link></div><span>Â© {new Date().getFullYear()} Â· {t.placeholder}</span></footer>
+  </>;
+}
+
