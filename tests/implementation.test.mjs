@@ -65,6 +65,17 @@ test("expertise page has the Stitch split introduction and eight translated spec
   assert.match(copy, /Confirm available services directly with the clinic/);
 });
 
+test("testimonials use the Stitch card layout without invented reviews or ratings", () => {
+  const source = readFileSync("src/app/site-utf8.tsx", "utf8");
+  const copy = readFileSync("src/app/messages-utf8.ts", "utf8");
+  assert.match(source, /className="testimonial-grid"/);
+  assert.match(source, /reviewTopics\.map/);
+  assert.match(source, /--\/5/);
+  assert.match(copy, /patient has given consent to publish it/);
+  assert.match(copy, /Aqoonsiga bukaanka waa la qariyey/);
+  assert.doesNotMatch(copy, /4\.5\/5|1,000\+/);
+});
+
 test("anatomy image is a labeled reference and motion respects reduced preference", () => {
   const source = readFileSync("src/app/site-utf8.tsx", "utf8");
   const copy = readFileSync("src/app/messages-utf8.ts", "utf8");
