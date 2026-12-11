@@ -12,11 +12,13 @@
 - Refined the booking page into the supplied Stitch two-column form and booking-summary structure while keeping the unavailable choices clearly disabled.
 - Reworked the home hero to match Stitch's deep-teal editorial layout, with a portrait placeholder, location badge, dual calls to action, and verification-pending statistics. Reintroduced the Stitch consultation-type, service, and time-slot controls as disabled presentation elements.
 - Replaced mojibake quote and admin navigation characters with valid Unicode escapes.
+- Rebuilt the doctor profile screen to follow Stitch's portrait/profile hero and credentials/values sections. Biography, training, certifications, affiliations, and all profile metrics remain clearly marked pending verification.
+- Reworked the medical expertise screen to use Stitch's side-by-side introduction/feature visual and eight descriptive specialty cards, with matching Somali copy and clinic-service verification language.
 - Matched the mobile breakpoint to 800px and localized the clinic location in English and Somali.
 
 ## Verification evidence
 
-- `npm test`: 6 passed, 0 failed.
+- `npm test`: 8 passed, 0 failed.
 - `npm run lint`: passed.
 - `npx tsc --noEmit`: passed.
 - `npm run build`: passed; 22 static routes generated, including 20 localized routes.

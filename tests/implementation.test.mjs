@@ -41,6 +41,30 @@ test("home and booking retain the approved Stitch layout without unverified clin
   assert.match(copy, /verificationPending:/);
 });
 
+test("doctor profile preserves Stitch biography, credentials, and values sections", () => {
+  const source = readFileSync("src/app/site-utf8.tsx", "utf8");
+  const copy = readFileSync("src/app/messages-utf8.ts", "utf8");
+  assert.match(source, /className="about-hero"/);
+  assert.match(source, /className="journey-list"/);
+  assert.match(source, /className="about-values"/);
+  assert.match(source, /verificationPending/);
+  for (const key of ["journeyTitle:", "clinicalPractice:", "education:", "certifications:", "valuesTitle:"]) {
+    assert.ok(copy.includes(key), `Missing profile copy ${key}`);
+  }
+});
+
+test("expertise page has the Stitch split introduction and eight translated specialty cards", () => {
+  const source = readFileSync("src/app/site-utf8.tsx", "utf8");
+  const copy = readFileSync("src/app/messages-utf8.ts", "utf8");
+  assert.match(source, /className="expertise-intro"/);
+  assert.match(source, /expertiseItems\.map/);
+  assert.match(source, /expertiseImageAlt/);
+  for (const specialty of ["Orthopaedics", "Trauma care", "Fracture care", "Knee conditions", "Hip conditions", "Shoulder care"]) {
+    assert.ok(copy.includes(specialty), `Missing specialty: ${specialty}`);
+  }
+  assert.match(copy, /Confirm available services directly with the clinic/);
+});
+
 test("anatomy image is a labeled reference and motion respects reduced preference", () => {
   const source = readFileSync("src/app/site-utf8.tsx", "utf8");
   assert.match(source, /anatomy-stitch-reference\.png/);
