@@ -113,6 +113,7 @@ test("anatomy image is a labeled reference and motion respects reduced preferenc
   assert.match(source, /anatomyBlocked/);
   assert.match(source, /prefers-reduced-motion: reduce/);
   assert.match(source, /ScrollTrigger/);
+  assert.doesNotMatch(source, /opacity:\s*0|clipPath:\s*"inset\(0 0 100%/);
   assert.match(source, /joint-hotspot/);
   assert.match(source, /setSelectedJoint\(joint\.id\)/);
   assert.match(source, /value="0" disabled/);

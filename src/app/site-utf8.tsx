@@ -39,10 +39,10 @@ export function Site({ locale, slug }: { locale: Locale; slug: string[] }) {
       animationContext = gsap.context(() => {
         const heroCopy = gsap.utils.toArray<HTMLElement>(".hero-copy > .eyebrow, .hero h1, .hero-subtitle, .hero-intro, .hero-actions, .hero-metrics");
         const portrait = gsap.utils.toArray<HTMLElement>(".hero .portrait-frame");
-        if (heroCopy.length) gsap.fromTo(heroCopy, { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, stagger: 0.08, ease: "power3.out", clearProps: "all" });
-        if (portrait.length) gsap.fromTo(portrait, { clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0% 0)", duration: 0.7, delay: 0.25, ease: "power3.out" });
+        if (heroCopy.length) gsap.fromTo(heroCopy, { y: 24 }, { y: 0, duration: 0.7, stagger: 0.08, ease: "power3.out", clearProps: "transform" });
+        if (portrait.length) gsap.fromTo(portrait, { y: 12 }, { y: 0, duration: 0.7, delay: 0.25, ease: "power3.out", clearProps: "transform" });
         gsap.utils.toArray<HTMLElement>(".intro-section, .expertise-card, .content-grid, .anatomy-information, .form-card, .testimonial-section").forEach((element) => {
-          gsap.fromTo(element, { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "power2.out", scrollTrigger: { trigger: element, start: "top 82%", once: true } });
+          gsap.fromTo(element, { y: 18 }, { y: 0, duration: 0.6, ease: "power2.out", clearProps: "transform", scrollTrigger: { trigger: element, start: "top 82%", once: true } });
         });
       }, mainRef);
     });
