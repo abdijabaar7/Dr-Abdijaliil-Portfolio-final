@@ -21,7 +21,11 @@ npm test
 npm run lint
 npx tsc --noEmit
 npm run build
+npx playwright install chromium
+npm run test:e2e
 ```
+
+The E2E suite starts/reuses the production server on port 3001; run `npm run build` first.
 
 ## Backend and launch status
 

@@ -52,6 +52,7 @@
 - Added localized metadata alternates, Open Graph defaults, robots exclusions for admin/API, and a domain-configured sitemap.
 - Final local checks after these changes: `npm.cmd test` 16/16 passed; `npm.cmd run lint` passed; `npx.cmd tsc --noEmit` passed; `npm.cmd run build` passed with 26 routes including API handlers, sitemap, robots, and dynamic admin.
 - Production smoke test on the built app: 20 localized route statuses, root redirect, protected admin redirects, robots/sitemap, and the unconfigured-auth gate returned expected responses.
+- Added Playwright/Chromium E2E coverage; all six browser tests passed for navigation, locale switching, theme persistence, gated public forms, admin login protection, and Somali contact overflow at 390/768/1280px.
 
 ## Remaining work and owner input
 
@@ -61,4 +62,4 @@
 - Configure Supabase credentials through a secret manager before live auth, booking persistence, RLS, or admin writes can be verified.
 - Provide an owner-approved licensed GLB/GLTF for genuine interactive 3D anatomy.
 - Complete matched-viewport visual sign-off for all 11 screens. The current UI is a responsive adaptation, not a verified pixel-perfect match.
-- Admin CMS, notification providers, image parallax, metric count-up, canonical public domain, browser E2E, production deployment, monitoring, and backup/restore remain incomplete.
+- Admin CMS, notification providers, image parallax, metric count-up, canonical public domain, broader E2E/backend integration, production deployment, monitoring, and backup/restore remain incomplete.
