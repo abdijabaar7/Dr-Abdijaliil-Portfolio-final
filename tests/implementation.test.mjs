@@ -28,6 +28,19 @@ test("booking and contact forms stay disabled until secure storage is configured
   assert.match(source, /<button className="button" disabled/);
 });
 
+test("home and booking retain the approved Stitch layout without unverified clinic data", () => {
+  const source = readFileSync("src/app/site-utf8.tsx", "utf8");
+  const copy = readFileSync("src/app/messages-utf8.ts", "utf8");
+  assert.match(source, /hero-location/);
+  assert.match(source, /className="stats-strip"/);
+  assert.match(source, /className="booking-summary"/);
+  assert.match(source, /className="consultation-options"/);
+  assert.match(source, /09:00 AM/);
+  assert.match(source, /serviceOptions\.map/);
+  assert.match(copy, /heroLocation:/);
+  assert.match(copy, /verificationPending:/);
+});
+
 test("anatomy image is a labeled reference and motion respects reduced preference", () => {
   const source = readFileSync("src/app/site-utf8.tsx", "utf8");
   assert.match(source, /anatomy-stitch-reference\.png/);

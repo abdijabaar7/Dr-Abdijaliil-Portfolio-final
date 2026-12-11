@@ -10,14 +10,16 @@
 - Added GSAP 3.15.1 and `@gsap/react` 2.1.2 for reduced-motion-aware hero/section reveals with context cleanup and dynamic ScrollTrigger loading.
 - Booking, contact, and admin forms remain disabled pending secure backend/auth, database/RLS, server validation, and owner-confirmed clinic operations.
 - Refined the booking page into the supplied Stitch two-column form and booking-summary structure while keeping the unavailable choices clearly disabled.
+- Reworked the home hero to match Stitch's deep-teal editorial layout, with a portrait placeholder, location badge, dual calls to action, and verification-pending statistics. Reintroduced the Stitch consultation-type, service, and time-slot controls as disabled presentation elements.
+- Replaced mojibake quote and admin navigation characters with valid Unicode escapes.
 - Matched the mobile breakpoint to 800px and localized the clinic location in English and Somali.
 
 ## Verification evidence
 
-- `npm test`: 5 passed, 0 failed.
+- `npm test`: 6 passed, 0 failed.
 - `npm run lint`: passed.
 - `npx tsc --noEmit`: passed.
-- `npm run build`: passed; 22 locale routes statically generated.
+- `npm run build`: passed; 22 static routes generated, including 20 localized routes.
 - Production smoke check: `/` and all 20 locale routes returned HTTP 200; the static anatomy image returned HTTP 200.
 
 ## Remaining work and owner input

@@ -1,6 +1,7 @@
 export type Locale = "en" | "so";
 export const messages = {
   en: {
+    heroLocation: "Mogadishu, Somalia - Orthopaedics & Trauma Care", heroRole: "Medical Doctor", anatomyCta: "Explore 3D Anatomy", verificationPending: "Pending verification", inPerson: "In-person consultation", online: "Online consultation", serviceOptions: ["Orthopaedic evaluation", "Trauma & fracture care", "Knee & joint care", "Shoulder & hip care"],
     nav: { home: "Home", about: "About", expertise: "Expertise", treatments: "Treatments", testimonials: "Testimonials", contact: "Contact", book: "Book a consultation" },
     eyebrow: "ORTHOPAEDICS & TRAUMA CARE · MOGADISHU, SOMALIA",
     hero: "Restoring Movement,\nRenewing Hope.",
@@ -19,6 +20,7 @@ export const messages = {
     footer: "Dr. Abdijalil Abdiwahab Adan", language: "Language", theme: "Theme", light: "Light", dark: "Dark", menu: "Open menu", front: "Anterior", back: "Posterior", consultationType: "Consultation type", preferredDate: "Preferred date", privacyNotice: "I have read the privacy and booking notice", appointmentRequest: "Appointment request", emailPhone: "Email / phone", administration: "Administration", confirmed: "Confirmed", gallery: "Gallery", settings: "Settings", anatomyStudy: "Anatomy study", educationalAnatomy: "Educational anatomy", anatomyBlocked: "Interactive 3D model pending an owner-approved, licensed GLB/GLTF asset.",
   },
   so: {
+    heroLocation: "Muqdisho, Soomaaliya - Lafaha & Dhaawacyada", heroRole: "Dhakhtar Caafimaad", anatomyCta: "Eeg Anatomy-ga 3D", verificationPending: "Xaqiijin ayaa sugaysa", inPerson: "La-talin fool-ka-fool ah", online: "La-talin internetka ah", serviceOptions: ["Qiimaynta lafaha", "Daryeelka dhaawaca iyo jabka", "Daryeelka jilibka iyo kala-goysyada", "Daryeelka garabka iyo sinta"],
     nav: { home: "Bogga Hore", about: "Dhakhtarka", expertise: "Khibrad", treatments: "Daaweynta", testimonials: "Aragtida Bukaanka", contact: "Xiriir", book: "Ballan qabso" },
     eyebrow: "LAFO-DAWEYN & DARYEELKA DHAWACA · MUQDISHO, SOOMAALIYA",
     hero: "Dhaqdhaqaaq Soo Celin,\nRajo Cusub.", sub: "Daryeel sax ah. Faham cad.",
