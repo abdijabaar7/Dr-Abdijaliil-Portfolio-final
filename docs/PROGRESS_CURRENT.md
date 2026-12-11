@@ -16,11 +16,12 @@
 - Reworked the medical expertise screen to use Stitch's side-by-side introduction/feature visual and eight descriptive specialty cards, with matching Somali copy and clinic-service verification language.
 - Reworked treatments/anatomy into Stitch's deep-teal viewport layout. Eight accessible hotspots and region buttons update bilingual educational descriptions; rotation, zoom, and camera controls remain disabled until a licensed model is supplied.
 - Rebuilt testimonials in the approved three-card layout. Each card is an explicit consent/verification placeholder, and the overall rating stays pending rather than presenting unsupported figures.
+- Rebuilt contact into the Stitch two-column contact methods/form/map layout. Phone, WhatsApp, address, and map coordinates remain placeholders until confirmed; the message form is disabled without secure persistence.
 - Matched the mobile breakpoint to 800px and localized the clinic location in English and Somali.
 
 ## Verification evidence
 
-- `npm test`: 9 passed, 0 failed.
+- `npm test`: 10 passed, 0 failed.
 - `npm run lint`: passed.
 - `npx tsc --noEmit`: passed.
 - `npm run build`: passed; 22 static routes generated, including 20 localized routes.

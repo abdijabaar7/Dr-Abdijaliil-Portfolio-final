@@ -22,7 +22,8 @@ test("English and Somali resources include required public and operational copy"
 
 test("booking and contact forms stay disabled until secure storage is configured", () => {
   const source = readFileSync("src/app/site-utf8.tsx", "utf8");
-  assert.match(source, /<form className="form-card" action="#">/);
+  assert.match(source, /className="form-card booking-form"/);
+  assert.match(source, /className="form-card contact-form"/);
   assert.match(source, /<input required disabled/);
   assert.match(source, /<textarea disabled/);
   assert.match(source, /<button className="button" disabled/);
@@ -74,6 +75,17 @@ test("testimonials use the Stitch card layout without invented reviews or rating
   assert.match(copy, /patient has given consent to publish it/);
   assert.match(copy, /Aqoonsiga bukaanka waa la qariyey/);
   assert.doesNotMatch(copy, /4\.5\/5|1,000\+/);
+});
+
+test("contact page follows the Stitch contact-form and location layout with placeholders", () => {
+  const source = readFileSync("src/app/site-utf8.tsx", "utf8");
+  const copy = readFileSync("src/app/messages-utf8.ts", "utf8");
+  assert.match(source, /contact-layout/);
+  assert.match(source, /className="contact-methods"/);
+  assert.match(source, /className="map-placeholder"/);
+  assert.match(source, /contactInfo/);
+  assert.match(copy, /Verified clinic coordinates will be added here/);
+  assert.match(copy, /Isku-duwayaasha goobta rugta ee la xaqiijiyey/);
 });
 
 test("anatomy image is a labeled reference and motion respects reduced preference", () => {
