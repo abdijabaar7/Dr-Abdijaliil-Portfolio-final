@@ -111,6 +111,8 @@ test("public navigation and footer use the approved dark teal frame", () => {
   assert.match(css, /\.topbar\{position:sticky;top:0;z-index:40;height:80px;background:#061a1b/);
   assert.match(css, /\.footer\{max-width:none;width:100%[^}]*background:#061a1b/);
   assert.match(css, /\.topbar \.nav-links\{background:#061a1b/);
+  assert.match(css, /\.hero-copy\{min-width:0;width:calc\(100vw - 44px\);max-width:100%\}/);
+  assert.match(css, /\.hero h1\{[^}]*white-space:normal;overflow-wrap:anywhere;word-break:break-word/);
 });
 
 test("anatomy image is a labeled reference and motion respects reduced preference", () => {

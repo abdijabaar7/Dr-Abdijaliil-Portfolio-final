@@ -22,6 +22,7 @@
 - Completed desktop/mobile screenshot spot checks for home, about, expertise, booking, and admin. Changed GSAP entrance effects to move elements without hiding them during delayed client-side hydration.
 - Matched the shared public header/footer to Stitch's deep-teal frame; the admin dashboard retains its separate application shell.
 - Matched the mobile breakpoint to 800px and localized the clinic location in English and Somali.
+- Fixed Somali homepage text overflow at 390px by constraining the mobile hero copy and adjusting heading scale; confirmed the full title, intro, and actions in a production screenshot.
 
 ## Verification evidence
 
@@ -33,6 +34,7 @@
 - Latest development-server route sweep: all 20 English/Somali routes returned HTTP 200.
 - Latest visual-motion update: 12 tests, lint, TypeScript, build, and the 20-route HTTP sweep all passed.
 - Latest navigation/theme update: 13 tests, lint, TypeScript, build, and the 20-route HTTP sweep all passed.
+- Latest Somali mobile overflow correction: 13 tests passed, lint passed, TypeScript passed, and production build generated all 24 routes. Confirmed the 390px Somali homepage visually.
 
 ## Remaining work and owner input
 
