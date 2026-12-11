@@ -20,17 +20,19 @@
 - Rebuilt the admin dashboard and sign-in screens with the Stitch sidebar, mobile navigation, metric cards, request table, and sign-in form. All admin data/actions remain read-only pending authenticated backend setup.
 - Updated the document language attribute to follow the active locale for accessibility and screen-reader pronunciation.
 - Completed desktop/mobile screenshot spot checks for home, about, expertise, booking, and admin. Changed GSAP entrance effects to move elements without hiding them during delayed client-side hydration.
+- Matched the shared public header/footer to Stitch's deep-teal frame; the admin dashboard retains its separate application shell.
 - Matched the mobile breakpoint to 800px and localized the clinic location in English and Somali.
 
 ## Verification evidence
 
-- `npm test`: 12 passed, 0 failed.
+- `npm test`: 13 passed, 0 failed.
 - `npm run lint`: passed.
 - `npx tsc --noEmit`: passed.
 - `npm run build`: passed; 22 static routes generated, including 20 localized routes.
 - Production smoke check: `/` and all 20 localized routes returned HTTP 200; the static anatomy image returned HTTP 200.
 - Latest development-server route sweep: all 20 English/Somali routes returned HTTP 200.
 - Latest visual-motion update: 12 tests, lint, TypeScript, build, and the 20-route HTTP sweep all passed.
+- Latest navigation/theme update: 13 tests, lint, TypeScript, build, and the 20-route HTTP sweep all passed.
 
 ## Remaining work and owner input
 

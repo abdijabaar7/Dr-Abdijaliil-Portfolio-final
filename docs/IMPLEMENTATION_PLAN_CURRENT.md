@@ -6,7 +6,7 @@
 - Create the Next.js App Router project with strict TypeScript, Tailwind, ESLint, npm, and `@/*` alias.
 - Build bilingual responsive route families for home, about, expertise, treatment/anatomy, testimonials, booking, contact, admin, and admin sign-in.
 - Implement theme tokens and persistence, medical disclaimer, placeholders, GSAP reveal motion, static anatomy reference, disabled booking/contact/admin write states.
-- Add five automated checks, run lint, TypeScript, build, and production route smoke checks.
+- Add thirteen automated Node checks; run lint, TypeScript, build, and localized route smoke checks.
 - Add handover notes, progress, and feature matrix.
 
 ## Remaining implementation

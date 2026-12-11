@@ -106,6 +106,13 @@ test("document language follows the active English or Somali route", () => {
   assert.match(source, /\}, \[locale\]\)/);
 });
 
+test("public navigation and footer use the approved dark teal frame", () => {
+  const css = readFileSync("src/app/globals.css", "utf8");
+  assert.match(css, /\.topbar\{position:sticky;top:0;z-index:40;height:80px;background:#061a1b/);
+  assert.match(css, /\.footer\{max-width:none;width:100%[^}]*background:#061a1b/);
+  assert.match(css, /\.topbar \.nav-links\{background:#061a1b/);
+});
+
 test("anatomy image is a labeled reference and motion respects reduced preference", () => {
   const source = readFileSync("src/app/site-utf8.tsx", "utf8");
   const copy = readFileSync("src/app/messages-utf8.ts", "utf8");
