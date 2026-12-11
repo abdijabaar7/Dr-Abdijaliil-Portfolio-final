@@ -88,6 +88,18 @@ test("contact page follows the Stitch contact-form and location layout with plac
   assert.match(copy, /Isku-duwayaasha goobta rugta ee la xaqiijiyey/);
 });
 
+test("admin dashboard and login are visually complete but stay read-only until auth exists", () => {
+  const source = readFileSync("src/app/site-utf8.tsx", "utf8");
+  const copy = readFileSync("src/app/messages-utf8.ts", "utf8");
+  assert.match(source, /className="admin-layout"/);
+  assert.match(source, /adminNavigation\.map/);
+  assert.match(source, /adminMetrics\.map/);
+  assert.match(source, /className="admin-records"/);
+  assert.match(source, /type="password" disabled/);
+  assert.match(source, /button" disabled>\{t\.loginTitle\}/);
+  assert.match(copy, /Appointment records are unavailable until the secure database is configured/);
+});
+
 test("anatomy image is a labeled reference and motion respects reduced preference", () => {
   const source = readFileSync("src/app/site-utf8.tsx", "utf8");
   const copy = readFileSync("src/app/messages-utf8.ts", "utf8");
