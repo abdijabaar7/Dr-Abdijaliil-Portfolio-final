@@ -67,9 +67,15 @@ test("expertise page has the Stitch split introduction and eight translated spec
 
 test("anatomy image is a labeled reference and motion respects reduced preference", () => {
   const source = readFileSync("src/app/site-utf8.tsx", "utf8");
+  const copy = readFileSync("src/app/messages-utf8.ts", "utf8");
   assert.match(source, /anatomy-stitch-reference\.png/);
   assert.match(source, /anatomyBlocked/);
   assert.match(source, /prefers-reduced-motion: reduce/);
   assert.match(source, /ScrollTrigger/);
+  assert.match(source, /joint-hotspot/);
+  assert.match(source, /setSelectedJoint\(joint\.id\)/);
+  assert.match(source, /value="0" disabled/);
+  assert.match(copy, /anatomyDisclaimer:/);
+  assert.match(copy, /id: "Ankle"/);
   assert.ok(existsSync("public/anatomy-stitch-reference.png"));
 });

@@ -14,6 +14,7 @@
 - Replaced mojibake quote and admin navigation characters with valid Unicode escapes.
 - Rebuilt the doctor profile screen to follow Stitch's portrait/profile hero and credentials/values sections. Biography, training, certifications, affiliations, and all profile metrics remain clearly marked pending verification.
 - Reworked the medical expertise screen to use Stitch's side-by-side introduction/feature visual and eight descriptive specialty cards, with matching Somali copy and clinic-service verification language.
+- Reworked treatments/anatomy into Stitch's deep-teal viewport layout. Eight accessible hotspots and region buttons update bilingual educational descriptions; rotation, zoom, and camera controls remain disabled until a licensed model is supplied.
 - Matched the mobile breakpoint to 800px and localized the clinic location in English and Somali.
 
 ## Verification evidence
