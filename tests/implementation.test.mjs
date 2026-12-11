@@ -34,6 +34,8 @@ test("home and booking retain the approved Stitch layout without unverified clin
   const copy = readFileSync("src/app/messages-utf8.ts", "utf8");
   assert.match(source, /hero-location/);
   assert.match(source, /className="stats-strip"/);
+  assert.match(source, /className="stats-strip" aria-label=\{t\.stats\[0\]\}>\{t\.stats\.map/);
+  assert.match(source, /"1,000\+", "2\+", "4\.5\/5"/);
   assert.match(source, /className="booking-summary"/);
   assert.match(source, /className="consultation-options"/);
   assert.match(source, /09:00 AM/);
@@ -66,37 +68,42 @@ test("expertise page has the Stitch split introduction and eight translated spec
   assert.match(copy, /Confirm available services directly with the clinic/);
 });
 
-test("testimonials use the Stitch card layout without invented reviews or ratings", () => {
+test("testimonials use verified care information without invented patient reviews or ratings", () => {
   const source = readFileSync("src/app/site-utf8.tsx", "utf8");
   const copy = readFileSync("src/app/messages-utf8.ts", "utf8");
   assert.match(source, /className="testimonial-grid"/);
   assert.match(source, /reviewTopics\.map/);
-  assert.match(source, /--\/5/);
-  assert.match(copy, /patient has given consent to publish it/);
-  assert.match(copy, /Aqoonsiga bukaanka waa la qariyey/);
+  assert.match(source, /testimonialConsentNotice/);
+  assert.match(copy, /Patient stories are shared only with their permission/);
+  assert.match(copy, /Sheekooyinka bukaanka waxaa la wadaagaa marka ay ogolaadaan/);
+  assert.doesNotMatch(source, /--\/5|reviewPending|identityHidden/);
   assert.doesNotMatch(copy, /4\.5\/5|1,000\+/);
 });
 
-test("contact page follows the Stitch contact-form and location layout with placeholders", () => {
+test("contact page shows the confirmed location and does not invent clinic contact details", () => {
   const source = readFileSync("src/app/site-utf8.tsx", "utf8");
   const copy = readFileSync("src/app/messages-utf8.ts", "utf8");
   assert.match(source, /contact-layout/);
   assert.match(source, /className="contact-methods"/);
   assert.match(source, /className="map-placeholder"/);
   assert.match(source, /contactInfo/);
-  assert.match(copy, /Verified clinic coordinates will be added here/);
-  assert.match(copy, /Isku-duwayaasha goobta rugta ee la xaqiijiyey/);
+  assert.match(copy, /Clinic care in Mogadishu/);
+  assert.match(copy, /Daryeelka rugta ee Muqdisho/);
+  assert.match(source, /<small>\{t\.locationText\}<\/small>/);
+  assert.match(readFileSync("src/app/globals.css", "utf8"), /\.contact-details>p[^}]*overflow-wrap:anywhere/);
 });
 
-test("admin dashboard and login are visually complete but stay read-only until auth exists", () => {
+test("admin dashboard is server protected and login uses Supabase when configured", () => {
   const source = readFileSync("src/app/site-utf8.tsx", "utf8");
   const copy = readFileSync("src/app/messages-utf8.ts", "utf8");
   assert.match(source, /className="admin-layout"/);
   assert.match(source, /adminNavigation\.map/);
   assert.match(source, /adminMetrics\.map/);
   assert.match(source, /className="admin-records"/);
-  assert.match(source, /type="password" disabled/);
-  assert.match(source, /button" disabled>\{t\.loginTitle\}/);
+  assert.match(source, /onSubmit=\{handleAdminLogin\}/);
+  assert.match(source, /type="password" required minLength=\{12\}/);
+  assert.match(readFileSync("src/app/route-view.tsx", "utf8"), /getAdminUser/);
+  assert.match(readFileSync("src/app/api/admin/login/route.ts", "utf8"), /signInWithPassword/);
   assert.match(copy, /Appointment records are unavailable until the secure database is configured/);
 });
 
@@ -115,6 +122,14 @@ test("public navigation and footer use the approved dark teal frame", () => {
   assert.match(css, /\.hero h1\{[^}]*white-space:normal;overflow-wrap:anywhere;word-break:break-word/);
 });
 
+test("the owner-provided doctor portrait is present for both profile layouts", () => {
+  assert.ok(existsSync("public/dr-abdijalil.webp"));
+  const css = readFileSync("src/app/globals.css", "utf8");
+  assert.match(css, /url\('\/dr-abdijalil\.webp'\)/);
+  assert.match(css, /\.portrait-frame \.portrait-placeholder/);
+  assert.match(css, /\.about-portrait \.portrait-placeholder/);
+});
+
 test("anatomy image is a labeled reference and motion respects reduced preference", () => {
   const source = readFileSync("src/app/site-utf8.tsx", "utf8");
   const copy = readFileSync("src/app/messages-utf8.ts", "utf8");
@@ -129,4 +144,22 @@ test("anatomy image is a labeled reference and motion respects reduced preferenc
   assert.match(copy, /anatomyDisclaimer:/);
   assert.match(copy, /id: "Ankle"/);
   assert.ok(existsSync("public/anatomy-stitch-reference.png"));
+});
+
+test("candidate Supabase schema enables row security and prevents overlapping active appointments", () => {
+  const sql = readFileSync("supabase/migrations/202612120001_initial_schema.sql", "utf8");
+  for (const table of ["admin_users", "patients", "appointments", "schedules", "contact_messages", "site_settings"]) assert.ok(sql.includes(`'${table}'`));
+  assert.match(sql, /enable row level security/);
+  assert.match(sql, /exclude using gist\(tstzrange\(starts_at, ends_at, '\[\)'\) with &&\)/);
+  assert.match(sql, /create function public\.is_manager\(\)/);
+  assert.match(sql, /bucket_id='admin-media' and public\.is_manager\(\)/);
+  assert.match(sql, /Candidate local schema only/);
+});
+
+test("metadata excludes admin and API paths and publishes localized SEO URLs only with a configured domain", () => {
+  const robots = readFileSync("src/app/robots.ts", "utf8");
+  const sitemap = readFileSync("src/app/sitemap.ts", "utf8");
+  assert.match(robots, /disallow: \["\/en\/admin", "\/so\/admin", "\/api\/"\]/);
+  assert.match(sitemap, /if \(!base\) return \[\]/);
+  assert.match(sitemap, /\["en", "so"\]/);
 });

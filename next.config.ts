@@ -2,7 +2,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   /* config options here */
-  pageExtensions: ["jsx", "js"],
+  pageExtensions: ["tsx", "ts", "jsx", "js"],
 
   turbopack: {
     rules: {

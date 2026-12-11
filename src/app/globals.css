@@ -38,3 +38,18 @@
 @media(max-width:800px){.topbar{height:68px}.topbar .nav-links{background:#061a1b;border-bottom:1px solid #144244}.topbar .nav-links.open{display:flex}.topbar .nav-links a:not(.button){color:#c2eaed}.topbar .nav-links a[aria-current=page]{color:#9cd8d9}.footer{padding:30px 22px}}
 @media(max-width:800px){.hero{display:block;width:100%;padding-left:22px;padding-right:22px}.hero-copy{min-width:0;width:calc(100vw - 44px);max-width:100%}.hero h1{width:100%;max-width:100%;font-size:clamp(24px,6.4vw,26px);white-space:normal;overflow-wrap:anywhere;word-break:break-word}.hero-subtitle,.hero-intro{width:100%;max-width:100%;font-size:13px;overflow-wrap:anywhere}.hero-art{margin-top:18px}}
 @media(max-width:500px){.hero-copy,.hero h1,.hero-subtitle,.hero-intro{max-width:340px!important}}
+
+/* Owner-provided portrait: preserve its transparent cutout and real appearance. */
+.portrait-frame .portrait-placeholder,.about-portrait .portrait-placeholder{background-image:url('/dr-abdijalil.webp'),radial-gradient(ellipse at 50% 38%,#1ea1a055,#061a1b 70%);background-size:contain,cover;background-position:center bottom;background-repeat:no-repeat}
+.portrait-frame .portrait-placeholder:before,.about-portrait .portrait-placeholder:before,.portrait-frame .portrait-monogram,.about-portrait .portrait-monogram,.portrait-frame .portrait-caption,.about-portrait .portrait-caption{display:none}
+
+/* Keep the verified care areas balanced and long translated labels inside mobile cards. */
+.stats-strip{grid-template-columns:repeat(3,minmax(0,1fr))}
+.about-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+.clinic-placeholder{border-style:solid;background:var(--surface)}
+.contact-layout,.contact-layout>*{min-width:0}
+.contact-methods article div{min-width:0}
+.contact-methods small,.contact-details>p,.testimonial-heading p{overflow-wrap:anywhere}
+.testimonials-page .review-card{min-height:190px}
+@media(max-width:800px){.stats-strip{grid-template-columns:1fr}.about-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.contact-layout,.contact-layout>*{width:100%;max-width:100%}.contact-methods article,.contact-actions,.contact-form{min-width:0;width:100%;max-width:100%}}
+@media(max-width:500px){.contact-details,.contact-details>p,.contact-methods,.contact-methods article,.contact-actions,.contact-form,.map-placeholder,.testimonial-heading,.testimonial-heading>div,.testimonial-grid,.testimonial-grid>*{min-width:0;max-width:340px;width:100%}.contact-methods article div{flex:1;overflow-wrap:anywhere}.contact-methods small,.testimonial-heading p{white-space:normal;overflow-wrap:anywhere;word-break:break-word}.testimonials-page .review-card{min-height:140px}}
