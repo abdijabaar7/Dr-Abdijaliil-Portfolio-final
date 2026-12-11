@@ -18,10 +18,11 @@ export function Site({ locale, slug }: { locale: Locale; slug: string[] }) {
   const [selectedJoint, setSelectedJoint] = useState("Knee");
   const selectedJointInfo = t.jointInfo.find(({ id }) => id === selectedJoint) ?? t.jointInfo[5];
   useEffect(() => {
+    document.documentElement.lang = locale;
     const saved = localStorage.getItem("theme");
     const initial = saved === "dark" || saved === "light" ? saved : (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
     document.documentElement.dataset.theme = initial; requestAnimationFrame(() => setTheme(initial));
-  }, []);
+  }, [locale]);
   function toggleTheme() {
     const next = theme === "light" ? "dark" : "light";
     setTheme(next); document.documentElement.dataset.theme = next; localStorage.setItem("theme", next);

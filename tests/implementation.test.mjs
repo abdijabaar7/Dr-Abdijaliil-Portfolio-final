@@ -100,6 +100,12 @@ test("admin dashboard and login are visually complete but stay read-only until a
   assert.match(copy, /Appointment records are unavailable until the secure database is configured/);
 });
 
+test("document language follows the active English or Somali route", () => {
+  const source = readFileSync("src/app/site-utf8.tsx", "utf8");
+  assert.match(source, /document\.documentElement\.lang = locale/);
+  assert.match(source, /\}, \[locale\]\)/);
+});
+
 test("anatomy image is a labeled reference and motion respects reduced preference", () => {
   const source = readFileSync("src/app/site-utf8.tsx", "utf8");
   const copy = readFileSync("src/app/messages-utf8.ts", "utf8");

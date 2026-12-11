@@ -18,15 +18,17 @@
 - Rebuilt testimonials in the approved three-card layout. Each card is an explicit consent/verification placeholder, and the overall rating stays pending rather than presenting unsupported figures.
 - Rebuilt contact into the Stitch two-column contact methods/form/map layout. Phone, WhatsApp, address, and map coordinates remain placeholders until confirmed; the message form is disabled without secure persistence.
 - Rebuilt the admin dashboard and sign-in screens with the Stitch sidebar, mobile navigation, metric cards, request table, and sign-in form. All admin data/actions remain read-only pending authenticated backend setup.
+- Updated the document language attribute to follow the active locale for accessibility and screen-reader pronunciation.
 - Matched the mobile breakpoint to 800px and localized the clinic location in English and Somali.
 
 ## Verification evidence
 
-- `npm test`: 11 passed, 0 failed.
+- `npm test`: 12 passed, 0 failed.
 - `npm run lint`: passed.
 - `npx tsc --noEmit`: passed.
 - `npm run build`: passed; 22 static routes generated, including 20 localized routes.
-- Production smoke check: `/` and all 20 locale routes returned HTTP 200; the static anatomy image returned HTTP 200.
+- Production smoke check: `/` and all 20 localized routes returned HTTP 200; the static anatomy image returned HTTP 200.
+- Latest development-server route sweep: all 20 English/Somali routes returned HTTP 200.
 
 ## Remaining work and owner input
 
